@@ -25,4 +25,10 @@ https://man.openbsd.org/ssh
 ~/.ssh/id_ed25519
 ~/.ssh/id_ed25519_sk
 ~/.ssh/id_rsa
-Contains the private key for authentication. These files contain sensitive data and should be readable by the user but not accessible by others (read/write/execute). ssh will simply ignore a private key file if it is accessible by others. It is possible to specify a passphrase when generating the key which will be used to encrypt the sensitive part of this file using AES-128.
+Contains the private key for authentication. These files contain sensitive data and should be readable by the user but not accessible by others (read/write/execute). ssh will simply ignore a private key file if it is accessible by others. It is possible to specify a passphrase when generating the key which will be used to encrypt the sensitive part of this file using AES-128.  
+for ec2 you can, cp *.pem ~/.ssh/id_rsa 
+
+set alluxio environment
+ALLUXIO_HOME=/home/ubuntu/alluxio
+PATH=$PATH:$ALLUXIO_HOME/bin
+export ALLUXIO_HOME PATH
