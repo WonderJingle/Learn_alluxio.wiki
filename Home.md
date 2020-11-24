@@ -18,4 +18,11 @@ ip-10-0-0-66.us-east-2.compute.internal
 ip-10-0-0-230.us-east-2.compute.internal  
 ip-10-0-0-202.us-east-2.compute.internal  
 
-
+https://man.openbsd.org/ssh    
+~/.ssh/id_dsa
+~/.ssh/id_ecdsa
+~/.ssh/id_ecdsa_sk
+~/.ssh/id_ed25519
+~/.ssh/id_ed25519_sk
+~/.ssh/id_rsa
+Contains the private key for authentication. These files contain sensitive data and should be readable by the user but not accessible by others (read/write/execute). ssh will simply ignore a private key file if it is accessible by others. It is possible to specify a passphrase when generating the key which will be used to encrypt the sensitive part of this file using AES-128.
