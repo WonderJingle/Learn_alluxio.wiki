@@ -6,7 +6,7 @@ $ git --version
 $ git checkout v2.4.1</code></pre>
 1."Building-Alluxio-From-Source":https://docs.alluxio.io/os/user/stable/cn/contributor/Building-Alluxio-From-Source.html
 namenode webui get the version of cdh http://ec2-18-219-69-136.us-east-2.compute.amazonaws.com:9870/
-<pre><code>$ mvn -T 2C install -Phadoop-3 -Dhadoop.version=3.0.0-cdh6.2.1 -DskipTests -Dmaven.javadoc.skip -Dfindbugs.skip -Dcheckstyle.skip -Dlicense.skip  -Dskip.protoc</code></pre>
+<pre><code>$ mvn install -Phadoop-3 -Dhadoop.version=3.0.0-cdh6.2.1 -DskipTests</code></pre>
 2.conf/alluxio-site.properties
 <pre><code>Common properties
 alluxio.master.hostname=ec2-18-219-69-136.us-east-2.compute.amazonaws.com
