@@ -9,10 +9,11 @@ namenode webui get the version of cdh http://ec2-18-219-69-136.us-east-2.compute
 <pre><code>$ mvn install -Phadoop-3 -Dhadoop.version=3.0.0-cdh6.2.1 -DskipTests</code></pre>
 2.conf/alluxio-site.properties
 <pre><code>Common properties
-alluxio.master.hostname=ec2-18-219-69-136.us-east-2.compute.amazonaws.com
+alluxio.master.hostname=ip-10-0-0-80.us-east-2.compute.internal
 alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-80.us-east-2.compute.internal:8020/user/alluxio</code></pre>
 3.conf/workers
-<pre><code>ip-10-0-0-66.us-east-2.compute.internal</code></pre>
+<pre><code>ip-10-0-0-66.us-east-2.compute.internal
+ip-10-0-0-230.us-east-2.compute.internal</code></pre>
 4./etc/profile
 <pre><code>set java environment
 JAVA_HOME=/usr/java/jdk1.8.0_144
