@@ -1,0 +1,258 @@
+write in alluxio
+<pre><code>WARNING: YARN_OPTS has been replaced by HADOOP_OPTS. Using value of YARN_OPTS.
+20/11/26 08:37:45 INFO client.RMProxy: Connecting to ResourceManager at ip-10-0-0-80.us-east-2.compute.internal/10.0.0.80:8032
+20/11/26 08:37:46 INFO hadoop.AbstractFileSystem: Creating Alluxio configuration from Hadoop configuration {}, uri configuration {alluxio.zookeeper.address=null, alluxio.zookeeper.enabled=false, alluxio.master.hostname=ip-10-0-0-80.us-east-2.compute.internal, alluxio.master.rpc.addresses=null, alluxio.master.embedded.journal.addresses=null, alluxio.master.rpc.port=19998}
+20/11/26 08:37:46 INFO hadoop.AbstractFileSystem: Initializing filesystem with connect details ip-10-0-0-80.us-east-2.compute.internal:19998
+20/11/26 08:37:46 INFO network.TieredIdentityFactory: Initialized tiered identity TieredIdentity(node=ip-10-0-0-80.us-east-2.compute.internal, rack=null)
+Running 30 maps.
+Job started: Thu Nov 26 08:37:46 UTC 2020
+20/11/26 08:37:46 INFO client.RMProxy: Connecting to ResourceManager at ip-10-0-0-80.us-east-2.compute.internal/10.0.0.80:8032
+20/11/26 08:37:47 INFO network.NettyUtils: EPOLL_MODE is available
+20/11/26 08:37:48 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /user/ubuntu/.staging/job_1606377994154_0002
+20/11/26 08:37:48 INFO mapreduce.JobSubmitter: number of splits:30
+20/11/26 08:37:48 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1606377994154_0002
+20/11/26 08:37:48 INFO mapreduce.JobSubmitter: Executing with tokens: []
+20/11/26 08:37:48 INFO conf.Configuration: resource-types.xml not found
+20/11/26 08:37:48 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+20/11/26 08:37:48 INFO impl.YarnClientImpl: Submitted application application_1606377994154_0002
+20/11/26 08:37:49 INFO mapreduce.Job: The url to track the job: http://ip-10-0-0-80.us-east-2.compute.internal:8088/proxy/application_1606377994154_0002/
+20/11/26 08:37:49 INFO mapreduce.Job: Running job: job_1606377994154_0002
+20/11/26 08:37:56 INFO mapreduce.Job: Job job_1606377994154_0002 running in uber mode : false
+20/11/26 08:37:56 INFO mapreduce.Job:  map 0% reduce 0%
+20/11/26 08:38:03 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000001_0, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:06 INFO mapreduce.Job:  map 3% reduce 0%
+20/11/26 08:38:06 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000002_0, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:09 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000003_0, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:12 INFO mapreduce.Job:  map 7% reduce 0%
+20/11/26 08:38:12 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000002_1, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:15 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000004_0, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:18 INFO mapreduce.Job:  map 10% reduce 0%
+20/11/26 08:38:18 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000002_2, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:21 INFO mapreduce.Job: Task Id : attempt_1606377994154_0002_m_000005_0, Status : FAILED
+Error: java.lang.RuntimeException: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2505)
+        at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3254)
+        at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3286)
+        at org.apache.hadoop.fs.FileSystem.access$200(FileSystem.java:123)
+        at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3337)
+        at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3305)
+        at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:476)
+        at org.apache.hadoop.fs.Path.getFileSystem(Path.java:361)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:149)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter.<init>(FileOutputCommitter.java:105)
+        at org.apache.hadoop.mapreduce.lib.output.PathOutputCommitterFactory.createFileOutputCommitter(PathOutputCommitterFactory.java:134)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputCommitterFactory.createOutputCommitter(FileOutputCommitterFactory.java:35)
+        at org.apache.hadoop.mapreduce.lib.output.FileOutputFormat.getOutputCommitter(FileOutputFormat.java:338)
+        at org.apache.hadoop.mapred.Task.initialize(Task.java:606)
+        at org.apache.hadoop.mapred.MapTask.run(MapTask.java:330)
+        at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:174)
+        at java.security.AccessController.doPrivileged(Native Method)
+        at javax.security.auth.Subject.doAs(Subject.java:422)
+        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1875)
+        at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:168)
+Caused by: java.lang.ClassNotFoundException: Class alluxio.hadoop.FileSystem not found
+        at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2409)
+        at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2503)
+        ... 19 more
+
+20/11/26 08:38:23 INFO mapreduce.Job:  map 13% reduce 0%
+20/11/26 08:38:25 INFO mapreduce.Job:  map 100% reduce 0%
+20/11/26 08:38:25 INFO mapreduce.Job: Job job_1606377994154_0002 failed with state FAILED due to: Task failed task_1606377994154_0002_m_000002
+Job failed as tasks failed. failedMaps:1 failedReduces:0 killedMaps:0 killedReduces: 0
+
+20/11/26 08:38:25 INFO mapreduce.Job: Counters: 42
+        File System Counters
+                ALLUXIO: Number of bytes read=0
+                ALLUXIO: Number of bytes written=409407
+                ALLUXIO: Number of read operations=20
+                ALLUXIO: Number of large read operations=0
+                ALLUXIO: Number of write operations=8
+                FILE: Number of bytes read=0
+                FILE: Number of bytes written=882252
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=612
+                HDFS: Number of bytes written=0
+                HDFS: Number of read operations=4
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=0
+                HDFS: Number of bytes read erasure-coded=0
+        Job Counters
+                Failed map tasks=8
+                Killed map tasks=25
+                Launched map tasks=13
+                Other local map tasks=13
+                Total time spent by all maps in occupied slots (ms)=40255
+                Total time spent by all reduces in occupied slots (ms)=0
+                Total time spent by all map tasks (ms)=40255
+                Total vcore-milliseconds taken by all map tasks=40255
+                Total megabyte-milliseconds taken by all map tasks=296800115
+        Map-Reduce Framework
+                Map input records=4
+                Map output records=603
+                Input split bytes=612
+                Spilled Records=0
+                Failed Shuffles=0
+                Merged Map outputs=0
+                GC time elapsed (ms)=500
+                CPU time spent (ms)=16110
+                Physical memory (bytes) snapshot=1418747904
+                Virtual memory (bytes) snapshot=10459049984
+                Total committed heap usage (bytes)=1383071744
+                Peak Map Physical memory (bytes)=363122688
+                Peak Map Virtual memory (bytes)=2624647168
+        org.apache.hadoop.examples.RandomTextWriter$Counters
+                BYTES_WRITTEN=401961
+                RECORDS_WRITTEN=603
+        File Input Format Counters
+                Bytes Read=0
+        File Output Format Counters
+                Bytes Written=409407
+Job ended: Thu Nov 26 08:38:25 UTC 2020
+The job took 38 seconds.</code></pre>
+write in hdfs
