@@ -1,0 +1,2 @@
+yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=100000 alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing/randomtext/
+./bin/alluxio copyDir conf/
