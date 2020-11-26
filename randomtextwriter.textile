@@ -256,3 +256,94 @@ Job failed as tasks failed. failedMaps:1 failedReduces:0 killedMaps:0 killedRedu
 Job ended: Thu Nov 26 08:38:25 UTC 2020
 The job took 38 seconds.</code></pre>
 write in hdfs
+<pre><code>WARNING: YARN_OPTS has been replaced by HADOOP_OPTS. Using value of YARN_OPTS.
+20/11/26 08:49:58 INFO client.RMProxy: Connecting to ResourceManager at ip-10-0-0-80.us-east-2.compute.internal/10.0.0.80:8032
+Running 30 maps.
+Job started: Thu Nov 26 08:49:59 UTC 2020
+20/11/26 08:49:59 INFO client.RMProxy: Connecting to ResourceManager at ip-10-0-0-80.us-east-2.compute.internal/10.0.0.80:8032
+20/11/26 08:49:59 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /user/ubuntu/.staging/job_1606377994154_0003
+20/11/26 08:49:59 INFO mapreduce.JobSubmitter: number of splits:30
+20/11/26 08:50:00 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1606377994154_0003
+20/11/26 08:50:00 INFO mapreduce.JobSubmitter: Executing with tokens: []
+20/11/26 08:50:00 INFO conf.Configuration: resource-types.xml not found
+20/11/26 08:50:00 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+20/11/26 08:50:00 INFO impl.YarnClientImpl: Submitted application application_1606377994154_0003
+20/11/26 08:50:00 INFO mapreduce.Job: The url to track the job: http://ip-10-0-0-80.us-east-2.compute.internal:8088/proxy/application_1606377994154_0003/
+20/11/26 08:50:00 INFO mapreduce.Job: Running job: job_1606377994154_0003
+20/11/26 08:50:08 INFO mapreduce.Job: Job job_1606377994154_0003 running in uber mode : false
+20/11/26 08:50:08 INFO mapreduce.Job:  map 0% reduce 0%
+20/11/26 08:50:13 INFO mapreduce.Job:  map 3% reduce 0%
+20/11/26 08:50:14 INFO mapreduce.Job:  map 7% reduce 0%
+20/11/26 08:50:16 INFO mapreduce.Job:  map 10% reduce 0%
+20/11/26 08:50:17 INFO mapreduce.Job:  map 13% reduce 0%
+20/11/26 08:50:20 INFO mapreduce.Job:  map 17% reduce 0%
+20/11/26 08:50:21 INFO mapreduce.Job:  map 20% reduce 0%
+20/11/26 08:50:24 INFO mapreduce.Job:  map 23% reduce 0%
+20/11/26 08:50:25 INFO mapreduce.Job:  map 27% reduce 0%
+20/11/26 08:50:28 INFO mapreduce.Job:  map 30% reduce 0%
+20/11/26 08:50:29 INFO mapreduce.Job:  map 33% reduce 0%
+20/11/26 08:50:32 INFO mapreduce.Job:  map 37% reduce 0%
+20/11/26 08:50:33 INFO mapreduce.Job:  map 40% reduce 0%
+20/11/26 08:50:36 INFO mapreduce.Job:  map 43% reduce 0%
+20/11/26 08:50:37 INFO mapreduce.Job:  map 47% reduce 0%
+20/11/26 08:50:40 INFO mapreduce.Job:  map 50% reduce 0%
+20/11/26 08:50:41 INFO mapreduce.Job:  map 53% reduce 0%
+20/11/26 08:50:44 INFO mapreduce.Job:  map 57% reduce 0%
+20/11/26 08:50:45 INFO mapreduce.Job:  map 60% reduce 0%
+20/11/26 08:50:48 INFO mapreduce.Job:  map 63% reduce 0%
+20/11/26 08:50:49 INFO mapreduce.Job:  map 67% reduce 0%
+20/11/26 08:50:52 INFO mapreduce.Job:  map 70% reduce 0%
+20/11/26 08:50:53 INFO mapreduce.Job:  map 73% reduce 0%
+20/11/26 08:50:56 INFO mapreduce.Job:  map 77% reduce 0%
+20/11/26 08:50:57 INFO mapreduce.Job:  map 80% reduce 0%
+20/11/26 08:51:00 INFO mapreduce.Job:  map 83% reduce 0%
+20/11/26 08:51:01 INFO mapreduce.Job:  map 87% reduce 0%
+20/11/26 08:51:04 INFO mapreduce.Job:  map 90% reduce 0%
+20/11/26 08:51:05 INFO mapreduce.Job:  map 93% reduce 0%
+20/11/26 08:51:08 INFO mapreduce.Job:  map 97% reduce 0%
+20/11/26 08:51:09 INFO mapreduce.Job:  map 100% reduce 0%
+20/11/26 08:51:09 INFO mapreduce.Job: Job job_1606377994154_0003 completed successfully
+20/11/26 08:51:09 INFO mapreduce.Job: Counters: 35
+        File System Counters
+                FILE: Number of bytes read=0
+                FILE: Number of bytes written=6617030
+                FILE: Number of read operations=0
+                FILE: Number of large read operations=0
+                FILE: Number of write operations=0
+                HDFS: Number of bytes read=4730
+                HDFS: Number of bytes written=3067688
+                HDFS: Number of read operations=180
+                HDFS: Number of large read operations=0
+                HDFS: Number of write operations=60
+                HDFS: Number of bytes read erasure-coded=0
+        Job Counters
+                Launched map tasks=30
+                Other local map tasks=30
+                Total time spent by all maps in occupied slots (ms)=79384
+                Total time spent by all reduces in occupied slots (ms)=0
+                Total time spent by all map tasks (ms)=79384
+                Total vcore-milliseconds taken by all map tasks=79384
+                Total megabyte-milliseconds taken by all map tasks=585298232
+        Map-Reduce Framework
+                Map input records=30
+                Map output records=4548
+                Input split bytes=4730
+                Spilled Records=0
+                Failed Shuffles=0
+                Merged Map outputs=0
+                GC time elapsed (ms)=1621
+                CPU time spent (ms)=17340
+                Physical memory (bytes) snapshot=6173859840
+                Virtual memory (bytes) snapshot=76249542656
+                Total committed heap usage (bytes)=6241124352
+                Peak Map Physical memory (bytes)=212213760
+                Peak Map Virtual memory (bytes)=2545393664
+        org.apache.hadoop.examples.RandomTextWriter$Counters
+                BYTES_WRITTEN=3011568
+                RECORDS_WRITTEN=4548
+        File Input Format Counters
+                Bytes Read=0
+        File Output Format Counters
+                Bytes Written=3067688
+Job ended: Thu Nov 26 08:51:09 UTC 2020
+The job took 70 seconds.</code></pre>
