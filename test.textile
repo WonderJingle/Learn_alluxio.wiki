@@ -1,2 +1,5 @@
-yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=100000 alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing/randomtext/
-./bin/alluxio copyDir conf/
+<pre><code>yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=100000 alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing/randomtext/</code></pre>
+<pre><code>./bin/alluxio copyDir conf/</code></pre>
+<pre><code>spark-submit --master yarn --conf "spark.driver.extraClassPath=/home/ubuntu/alluxio/client/alluxio-2.4.1-client.jar" --conf "spark.executor.extraClassPath=/home/ubuntu/alluxio/client/alluxio-2.4.1-client.jar" --class org.apache.spark.examples.SparkWordCount /opt/cloudera/parcels/CDH/lib/spark/examples/jars/spark-examples_2.11-2.4.0-cdh6.2.1.jar alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing/randomtext/</code></pre>
+<pre><code>spark-shell --master yarn --driver-class-path "/home/ubuntu/alluxio/client/alluxio-2.4.1-client.jar" --conf "spark.executor.extraClassPath=/home/ubuntu/alluxio/client/alluxio-2.4.1-client.jar"</code></pre>
+"spark.apache.org":https://spark.apache.org/docs/2.4.0/
