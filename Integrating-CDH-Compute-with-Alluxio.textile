@@ -1,3 +1,12 @@
 * Reference:
 "Integrating CDH Compute with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/CDH.html
 "实操课4：Alluxio与上层计算框架的集成与配置":https://www.bilibili.com/video/BV15i4y1t7yo
+* Prerequisites
+You should already have "Cloudera’s Distribution/Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki installed
+<pre><code>
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs leader
+ip-10-0-0-80.us-east-2.compute.internal</code></pre>
+* Configuring
+CDH MapReduce
+
