@@ -54,6 +54,15 @@ ubuntu@ip-10-0-0-80:~$ cp ~/alluxio/lib/* ~/alluxio-enterprise-2.5.0-SNAPSHOT/li
 
 * Install Java
 问题：实际上CDH是必须装JAVA的，也就是说能运行CDH集群，JAVA就一定在。不过POF方式安装，JAVA没有加载到Linux的PATH中，我觉得java可能放到了CDH安装路径下面，这一点之后可以再完善。
+<pre><code>
+问题解决：CDH确实内部替你装了JAVA，并配置了变量
+ubuntu@ip-10-0-0-28:/usr/lib/jvm/java-8-oracle-cloudera$ locate java |grep java
+ubuntu@ip-10-0-0-28:/usr/lib/jvm/java-8-oracle-cloudera$ pwd /usr/lib/jvm/java-8-oracle-cloudera
+ubuntu@ip-10-0-0-28:/usr/lib/jvm/java-8-oracle-cloudera$  ./bin/java -version
+java version "1.8.0_181"
+Java(TM) SE Runtime Environment (build 1.8.0_181-b13)
+Java HotSpot(TM) 64-Bit Server VM (build 25.181-b13, mixed mode)
+</code></pre>
 这里使用tar包方式安装，需要配置环境变量，注意每个节点的安装目录保持一致 <pre><code>$ scp -r jdk1.8.0_144 ubuntu@ip-10-0-0-28.us-east-2.compute.internal:~</code></pre>
 make sure you install Java on the same path
 <pre><code>ubuntu@ip-10-0-0-28:~$ sudo mkdir /usr/java/
