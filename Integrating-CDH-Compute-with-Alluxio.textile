@@ -1,0 +1,3 @@
+* Reference:
+"Integrating CDH Compute with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/CDH.html
+"实操课4：Alluxio与上层计算框架的集成与配置":https://www.bilibili.com/video/BV15i4y1t7yo
