@@ -1,13 +1,43 @@
-Welcome to the alluxio1.8.2_wj wiki!  
+Welcome to the Alluxio Enterprise Edition v2.4(stable) wiki! We will deploy and integrating CDH with Alluxio on aws ec-2
+以下内容的主机名、目录等是本人环境，指令和方法是通用的，替换并举一反三；具体步骤参考资料，以下只列举资料中不涉及但需要注意的部分；可以补充进来哦
+* Reference Documents:
+Alluxio
+"Deploy Alluxio on a Cluster with HA":https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-HA-Cluster.html
+"Integrating CDH Compute with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/CDH.html
+"实操课1：Alluxio系统的安装配置与部署":https://www.bilibili.com/video/BV1BJ411V7CH
+EC2
+"Amazon EC2":https://docs.aws.amazon.com/zh_cn/AWSEC2/latest/UserGuide/concepts.html
+"Amazon EC2 按需定价":https://aws.amazon.com/cn/ec2/pricing/on-demand/#aws-element-6415e3ac-74aa-4147-b11a-4213e02b90612
+JAVA
+"Java SE Development Kit 8 Downloads":https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html
+"The Java™ Tutorials":https://docs.oracle.com/javase/tutorial/getStarted/QandE/answers.html very good doc for java
+"Java Platform Standard Edition 8 Documentation":https://docs.oracle.com/javase/8/docs/
+"Java核心技术":https://www.icourse163.org/course/ECNU-1002842004
+CDH
+"AWS-EC2-CDH6.2.1-ProofofConcept":https://github.com/WonderJingle/alluxio_wj/wiki/AWS-EC2-CDH6.2.1-ProofofConcept
+BigData
+"大数据技术原理与应用":https://www.icourse163.org/learn/XMU-1002335004?tid=1460162442#/learn/announce 
 
-wget https://downloads.alluxio.io/downloads/files/1.8.2/alluxio-1.8.2-bin.tar.gz
-
+* Prerequisites
+Cloudera’s Distribution installed
+* EC2配置免密登陆
+"wiki_ssh":https://zh.wikipedia.org/wiki/Secure_Shell?wprov=sfti1
+理解维基词条的意思，去链接中的官网查过手册之后，我发现一个简单的方法，但不是安全的做法
+<pre><code>cp keypair_for_ec2.pem ~/.ssh/id_rsa</code></pre>
+* Install Java
+tar包方式安装，需要配置环境变量，注意每个节点的安装目录保持一致
+make sure you install Java on the same path
+<pre><code>$ vi /etc/profile
 set java environment  
-JAVA_HOME=/usr/java/jdk1.8.0_144  
+JAVA_HOME=/usr/java/jdk1.8.0_144 
 JRE_HOME=/usr/java/jdk1.8.0_144/jre  
 CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib  
 PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin  
-export JAVA_HOME JRE_HOME CLASSPATH PATH  
+export JAVA_HOME JRE_HOME CLASSPATH PATH</code></pre>
+* Install Alluxio "Trial Edition":https://www.alluxio.io/download/
+<pre><code>scp alluxio-enterprise-trial.tar.gz ubuntu@18.219.69.136:~</code></pre>
+注意每个节点的安装目录保持一致，比如我的位置<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/</code></pre>
+
 
 Common properties  
 alluxio.master.hostname=ec2-18-219-69-136.us-east-2.compute.amazonaws.com  
@@ -18,15 +48,7 @@ ip-10-0-0-66.us-east-2.compute.internal
 ip-10-0-0-230.us-east-2.compute.internal  
 ip-10-0-0-202.us-east-2.compute.internal  
 
-https://man.openbsd.org/ssh    
-~/.ssh/id_dsa
-~/.ssh/id_ecdsa
-~/.ssh/id_ecdsa_sk
-~/.ssh/id_ed25519
-~/.ssh/id_ed25519_sk
-~/.ssh/id_rsa
-Contains the private key for authentication. These files contain sensitive data and should be readable by the user but not accessible by others (read/write/execute). ssh will simply ignore a private key file if it is accessible by others. It is possible to specify a passphrase when generating the key which will be used to encrypt the sensitive part of this file using AES-128.  
-for ec2 you can, cp *.pem ~/.ssh/id_rsa 
+ 
 
 set alluxio environment
 ALLUXIO_HOME=/home/ubuntu/alluxio
