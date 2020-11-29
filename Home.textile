@@ -20,20 +20,34 @@ BigData
 
 * Prerequisites
 Cloudera’s Distribution installed
+CDH621-POF-M1-Alluxio-MasterNode<pre><code>ip-10-0-0-80.us-east-2.compute.internal</code></pre>
+CDH621-POF-M2-Alluxio-MasterNode<pre><code>ip-10-0-0-28.us-east-2.compute.internal</code></pre>
+CDH621-POF-M3-Alluxio-MasterNode<pre><code>ip-10-0-0-62.us-east-2.compute.internal</code></pre>
+CDH621-POF-W1-Alluxio-WorkerNode/Client<pre><code>ip-10-0-0-66.us-east-2.compute.internal</code></pre>
+CDH621-POF-W2-Alluxio-WorkerNode/Client<pre><code>ip-10-0-0-230.us-east-2.compute.internal</code></pre>
+CDH621-POF-W3-Alluxio-WorkerNode/Client<pre><code>ip-10-0-0-202.us-east-2.compute.internal</code></pre>
+
 * EC2配置免密登陆
 "wiki_ssh":https://zh.wikipedia.org/wiki/Secure_Shell?wprov=sfti1
 理解维基词条的意思，去链接中的官网查过手册之后，我发现一个简单的方法，但不是安全的做法
-<pre><code>cp keypair_for_ec2.pem ~/.ssh/id_rsa</code></pre>
+<pre><code>$ cp keypair_for_ec2.pem ~/.ssh/id_rsa</code></pre>
+
 * Install Java
-tar包方式安装，需要配置环境变量，注意每个节点的安装目录保持一致
+tar包方式安装，需要配置环境变量，注意每个节点的安装目录保持一致 <pre><code>$ scp -r jdk1.8.0_144 ubuntu@ip-10-0-0-28.us-east-2.compute.internal:~</code></pre>
 make sure you install Java on the same path
-<pre><code>$ vi /etc/profile
+<pre><code>ubuntu@ip-10-0-0-28:~$ sudo mkdir /usr/java/
+ubuntu@ip-10-0-0-28:~$ sudo chown ubuntu:ubuntu /usr/java
+ubuntu@ip-10-0-0-28:~$ cp -r jdk1.8.0_144 /usr/java/
+ubuntu@ip-10-0-0-28:~$ sudo vi /etc/profile
 set java environment  
 JAVA_HOME=/usr/java/jdk1.8.0_144 
 JRE_HOME=/usr/java/jdk1.8.0_144/jre  
 CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib  
 PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin  
-export JAVA_HOME JRE_HOME CLASSPATH PATH</code></pre>
+export JAVA_HOME JRE_HOME CLASSPATH PATH
+ubuntu@ip-10-0-0-28:~$ source /etc/profile</code></pre>
+思考：这部分和之后的部分如何通过ansible或者shellscript实现自动化部署，通过给定参数，批量去做？就像ClouderaManager和pof安装的脚本实现。
+
 * Install Alluxio "Trial Edition":https://www.alluxio.io/download/
 <pre><code>scp alluxio-enterprise-trial.tar.gz ubuntu@18.219.69.136:~</code></pre>
 注意每个节点的安装目录保持一致，比如我的位置<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/</code></pre>
