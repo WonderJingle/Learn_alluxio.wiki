@@ -77,14 +77,15 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.144-b01, mixed mode)
 * Install Alluxio "Trial Edition":https://www.alluxio.io/download/
 <pre><code>scp alluxio-enterprise-trial.tar.gz ubuntu@18.219.69.136:~</code></pre>
 注意每个节点的安装目录保持一致，比如我的位置<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/</code></pre>
-注意先在第一台Master节点做好，之后再通过scp -r推送到其他节点
+
+注意先在第一台Master节点做好,再通过scp推送到其他节点
 <pre><code>ubuntu@ip-10-0-0-80:~$ cd alluxio-enterprise-2.5.0-SNAPSHOT/
-</code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ls -al
+</code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ls 
 total 80
 drwxr-xr-x 13 ubuntu ubuntu  4096 Nov 11 22:00 .
 drwxr-xr-x 13 ubuntu ubuntu  4096 Nov 29 06:34 ..
 -rw-r--r--  1 ubuntu ubuntu 25841 Nov 11 22:00 EULA
-lrwxrwxrwx  1 ubuntu ubuntu     4 Nov 11 22:00 LICENSE -> EULA
+lrwxrwxrwx  1 ubuntu ubuntu     4 Nov 11 22:00 LICENSE  EULA
 drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 11 21:59 assembly
 drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 11 22:00 bin
 drwxr-xr-x  3 ubuntu ubuntu  4096 Nov 11 22:04 client
@@ -114,27 +115,24 @@ alluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0
 alluxio.master.journal.type=UFS
 alluxio.master.journal.folder=hdfs://ip-10-0-0-80.us-east-2.compute.internal:8020/alluxio/journal_storage
 alluxio.master.embedded.journal.addresses=ip-10-0-0-80.us-east-2.compute.internal:4181,ip-10-0-0-28.us-east-2.compute.internal:4181,ip-10-0-0-62.us-east-2.compute.internal:4181
-ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$vim conf/alluxio-env.sh
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ vim conf/alluxio-env.sh
 export JAVA_HOME=/usr/java/jdk1.8.0_144 
-ubuntu@ip-10-0-0-80:~$ scp -r alluxio-enterprise-2.5.0-SNAPSHOT ubuntu@ip-10-0-0-202.us-east-2.compute.internal:~
-ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio copyDir conf/
-ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio formatMaster
+<pre><code>ubuntu@ip-10-0-0-80:~$ scp -r alluxio-enterprise-2.5.0-SNAPSHOT ubuntu@ip-10-0-0-202.us-east-2.compute.internal:~</code></pre>
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio copyDir conf/ //**注释：master worker配置不同，后续不要这样做**//
+ubuntu@ip-10-0-0-28:~$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**注释：每台master配置自己的地址,其他不变**//
+alluxio.master.hostname=ip-10-0-0-28.us-east-2.compute.internal
+ubuntu@ip-10-0-0-66:~$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**注释：每台worker注释、保留掉以下内容**//
+# Common properties
+#alluxio.master.hostname=ip-10-0-0-80.us-east-2.compute.internal
+#alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-80.us-east-2.compute.internal:8020/alluxio
+alluxio.zookeeper.enabled=true
+alluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181
+#alluxio.master.journal.type=UFS
+#alluxio.master.journal.folder=hdfs://ip-10-0-0-80.us-east-2.compute.internal:8020/alluxio/journal_storage
+#alluxio.master.embedded.journal.addresses=ip-10-0-0-80.us-east-2.compute.internal:4181,ip-10-0-0-28.us-east-2.compute.internal:4181,ip-10-0-0-62.us-east-2.compute.internal:4181
+ubuntu@ip-10-0-0-66:~$ scp -r alluxio-enterprise-2.5.0-SNAPSHOT/ ubuntu@ip-10-0-0-230:~ //**注释：scp传给其他worker是个方便的方法**//
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio formatMaster //**注释：首次运行formatworker会报错,ramdisk**//
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
------------------------------------------
-Starting to monitor all remote services.
------------------------------------------
---- [ OK ] The master service @ ip-10-0-0-80.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The job_master service @ ip-10-0-0-80.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The worker service @ ip-10-0-0-230.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The worker service @ ip-10-0-0-66.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The worker service @ ip-10-0-0-202.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The job_worker service @ ip-10-0-0-66.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The job_worker service @ ip-10-0-0-202.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The job_worker service @ ip-10-0-0-230.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The proxy service @ ip-10-0-0-66.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The proxy service @ ip-10-0-0-202.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The proxy service @ ip-10-0-0-230.us-east-2.compute.internal is in a healthy state.
---- [ OK ] The proxy service @ ip-10-0-0-80.us-east-2.compute.internal is in a healthy state.
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ jps
 5187 Jps
 3190 AlluxioProxy
@@ -164,12 +162,3 @@ Alluxio cluster summary:
         Tier: MEM  Size: 0B
     Free Capacity: 31.27GB
 </pre>
-
-Common properties  
-alluxio.master.hostname=ec2-18-219-69-136.us-east-2.compute.amazonaws.com  
-alluxio.underfs.address=hdfs://namenode:9000/  
-
-workers
-ip-10-0-0-66.us-east-2.compute.internal  
-ip-10-0-0-230.us-east-2.compute.internal  
-ip-10-0-0-202.us-east-2.compute.internal  
