@@ -1,0 +1,11 @@
+Follow these documents to deploy CDH6.2.1 on aws ec-2:
+"Proof-of-Concept Installation Guide":https://docs.cloudera.com/documentation/enterprise/6/6.2/topics/poc_installation.html
+"Cloudera Reference Architecture Documentation":https://docs.cloudera.com/documentation/other/reference-architecture/topics/ra_aws_deployment.html
+"VPC with a single public subnet":https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario1.html
+"Extending the file system of EBS volumes":https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html
+"Optimizing Performance in CDH":https://docs.cloudera.com/documentation/enterprise/6/6.2/topics/cdh_admin_performance.html
+"3 - 20 Worker Hosts with High Availability":https://docs.cloudera.com/documentation/enterprise/latest/topics/cm_ig_host_allocations.html#concept_f43_j4y_dw__section_dn3_ngj_ndb 
+"鸟哥的Linux私房菜":http://cn.linux.vbird.org/ is a good reference for linux 
+
+
+ 
