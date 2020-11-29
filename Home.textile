@@ -27,6 +27,14 @@ CDH621-POF-W1-Alluxio-WorkerNode/Client<pre><code>ip-10-0-0-66.us-east-2.compute
 CDH621-POF-W2-Alluxio-WorkerNode/Client<pre><code>ip-10-0-0-230.us-east-2.compute.internal</code></pre>
 CDH621-POF-W3-Alluxio-WorkerNode/Client<pre><code>ip-10-0-0-202.us-east-2.compute.internal</code></pre>
 
+检查底层存储（UFS）是否可用，该目录需要自己创建，以供alluxio挂载
+<pre><code>ubuntu@ip-10-0-0-80:/usr/java$ hdfs dfs -ls /user/alluxio
+Found 3 items
+drwxr-xr-x   - ubuntu ubuntu          0 2020-11-26 09:10 /user/alluxio/default_tests_files
+drwxr-xr-x   - ubuntu ubuntu          0 2020-11-26 09:13 /user/alluxio/ml-100k
+drwxr-xr-x   - ubuntu ubuntu          0 2020-11-27 03:33 /user/alluxio/testing</code></pre>
+创建目录，以供journal storge for HA
+<pre><code>ubuntu@ip-10-0-0-80:/usr/java$ hdfs dfs -mkdir /user/alluxio/journal_storage</code></pre>
 * EC2配置免密登陆
 "wiki_ssh":https://zh.wikipedia.org/wiki/Secure_Shell?wprov=sfti1
 理解维基词条的意思，去链接中的官网查过手册之后，我发现一个简单的方法，但不是安全的做法
@@ -56,7 +64,37 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.144-b01, mixed mode)
 * Install Alluxio "Trial Edition":https://www.alluxio.io/download/
 <pre><code>scp alluxio-enterprise-trial.tar.gz ubuntu@18.219.69.136:~</code></pre>
 注意每个节点的安装目录保持一致，比如我的位置<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/</code></pre>
+注意先在第一台Master节点做好，之后再通过scp -r推送到其他节点
+<pre><code>ubuntu@ip-10-0-0-80:~$ cd alluxio-enterprise-2.5.0-SNAPSHOT/
+</code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ls -al
+total 80
+drwxr-xr-x 13 ubuntu ubuntu  4096 Nov 11 22:00 .
+drwxr-xr-x 13 ubuntu ubuntu  4096 Nov 29 06:34 ..
+-rw-r--r--  1 ubuntu ubuntu 25841 Nov 11 22:00 EULA
+lrwxrwxrwx  1 ubuntu ubuntu     4 Nov 11 22:00 LICENSE -> EULA
+drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 11 21:59 assembly
+drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 11 22:00 bin
+drwxr-xr-x  3 ubuntu ubuntu  4096 Nov 11 22:04 client
+drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 29 05:07 conf
+drwxr-xr-x  3 ubuntu ubuntu  4096 Nov 11 22:00 hub
+drwxr-xr-x  5 ubuntu ubuntu  4096 Nov 11 22:00 integration
+drwxr-xr-x  3 ubuntu ubuntu  4096 Nov 11 22:00 lib
+drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 11 22:00 libexec
+drwxr-xr-x  3 ubuntu ubuntu  4096 Nov 11 21:59 logs
+drwxr-xr-x  2 ubuntu ubuntu  4096 Nov 11 22:00 underFSStorage
+drwxr-xr-x  4 ubuntu ubuntu  4096 Nov 11 22:00 webui
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ cp conf/alluxio-site.properties.template conf/alluxio-site.properties
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ cp conf/alluxio-env.sh.template conf/alluxio-env.sh
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ vim conf/masters
+ip-10-0-0-80.us-east-2.compute.internal
+ip-10-0-0-28.us-east-2.compute.internal
+ip-10-0-0-62.us-east-2.compute.internal
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ vim conf/workers
+ip-10-0-0-66.us-east-2.compute.internal
+ip-10-0-0-230.us-east-2.compute.internal
+ip-10-0-0-202.us-east-2.compute.internal
 
+</pre>
 
 Common properties  
 alluxio.master.hostname=ec2-18-219-69-136.us-east-2.compute.amazonaws.com  
@@ -66,10 +104,3 @@ workers
 ip-10-0-0-66.us-east-2.compute.internal  
 ip-10-0-0-230.us-east-2.compute.internal  
 ip-10-0-0-202.us-east-2.compute.internal  
-
- 
-
-set alluxio environment
-ALLUXIO_HOME=/home/ubuntu/alluxio
-PATH=$PATH:$ALLUXIO_HOME/bin
-export ALLUXIO_HOME PATH
