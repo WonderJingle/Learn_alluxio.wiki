@@ -7,6 +7,27 @@ You should already have "Cloudera’s Distribution/Alluxio":https://github.com/W
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs leader
 ip-10-0-0-80.us-east-2.compute.internal</code></pre>
-* Configuring
-CDH MapReduce
+* Configuring(CM WEBUI)
+CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml
+<pre><code><property>
+  <name>fs.alluxio.impl</name>
+  <value>alluxio.hadoop.FileSystem</value>
+</property>
+<property>
+  <name>alluxio.zookeeper.enabled</name>
+  <value>true</value>
+</property>
+<property>
+  <name>alluxio.zookeeper.address</name>
+  <value>ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181</value>
+</property></code></pre>
+CM-YARN(MR2 Included)-Configuration-Cluster-Gateway Client Environment Advanced Configuration Snippet (Safety Valve) for hadoop-env.sh
+<pre><code>HADOOP_CLASSPATH=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar:${HADOOP_CLASSPATH}</code></pre>
+CM-YARN(MR2 Included)-Configuration-MR Application Classpath mapreduce.application.classpath
+<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar</code></pre>
+CM-HIVE-Configuration-Hive Auxiliary JARs Directory
+<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/
+</code></pre>
+
+
 
