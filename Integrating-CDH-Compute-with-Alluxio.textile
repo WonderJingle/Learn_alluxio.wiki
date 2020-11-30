@@ -87,4 +87,43 @@ ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs copyFr
 00k
 Copied file:///home/ubuntu/ml-100k/u.user to alluxio:///ml-100k
 </code></pre>
+<pre><code>
+CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k'
+</code></pre>
+<pre><code>INFO  : Compiling command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c): CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k'
+INFO  : Semantic Analysis Completed
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c); Time taken: 0.522 seconds
+INFO  : Executing command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c): CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c); Time taken: 1.469 seconds
+INFO  : OK</code></pre>
+
 
