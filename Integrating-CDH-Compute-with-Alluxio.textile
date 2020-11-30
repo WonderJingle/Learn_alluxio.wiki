@@ -81,7 +81,7 @@ scala>:quit</code></pre>
 alluxio.master.security.impersonation.hive.users=*
 </code></pre>
 %验证
-将外部数据导入到alluxio，再由alluxio导入到HIVE,并查表
+将外部数据导入到alluxio，再由alluxio导入到HIVE,并查表。HIVE与HUE做了集成，可以很方便的操作HIVE数据库，下面展示HUE的操作和输出结果。
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs mkdir /ml-100k
 Successfully created directory /ml-100k
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs copyFromLocal ~/ml-100k/u.user alluxio:///ml-1
