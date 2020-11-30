@@ -3,7 +3,7 @@
 "实操课4：Alluxio与上层计算框架的集成与配置":https://www.bilibili.com/video/BV15i4y1t7yo
 
 * Prerequisites
-You should already have "CDH&Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki installed
+已经部署HA模式的"CDH&Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki
 <pre><code>
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs leader
@@ -20,6 +20,7 @@ Gateway_ip-10-0-0-66.us-east-2.compute.internal
 Gateway_ip-10-0-0-230.us-east-2.compute.internal
 Gateway_ip-10-0-0-202.us-east-2.compute.internal</code></pre>
 * Running CDH MapReduce
+无论是MR、SPARK还是HIVE，注意使用CM配置CDH并分发到各节点更简便哦，Alluxio的手动配置也要记得分发到所有节点
 %可以在CM页面配置以下项目，需要重启对应服务
 位置：CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml
 <pre><code><property>
@@ -38,23 +39,23 @@ Gateway_ip-10-0-0-202.us-east-2.compute.internal</code></pre>
 <pre><code>HADOOP_CLASSPATH=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar:${HADOOP_CLASSPATH}</code></pre>
 位置：CM-YARN(MR2 Included)-Configuration-MR Application Classpath mapreduce.application.classpath
 <pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar</code></pre>
-%需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
+%在Alluxio节点中配置以下项目，需要重启Alluxio集群
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties
 alluxio.master.security.impersonation.yarn.users=*</code></pre>
 %"验证":https://github.com/WonderJingle/Learn_alluxio/wiki/randomtextwriter
-使用MapReduce随机写入数据并存储到Alluxio
-注意输出目录地址alluxio:///testing/randomtext/，不指定主机名和端口号，可以验证是否启用并正确识别到Zookeeper的HA配置
+使用MapReduce随机写入数据并存储到Alluxio，注意输出目录地址alluxio:///testing/randomtext/，验证HA模式的Alluxio可以不指定主机名和端口号，这一步的数据可以用于接下来验证SPARK哦
 <pre><code>ubuntu@ip-10-0-0-80:~$ yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=1000 alluxio:///testing/randomtext/</code></pre>
 <pre><code>ubuntu@ip-10-0-0-66:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs tail /testing/randomtext/part-m-00015
 indric pondside bucketer expiscate pyxie metrocratic Vichyite speckedness galbulus mechanist feasibleness exploiter starer deepmost byroad supraoesophageal hysterolysis undeterring floatability wingable exprobratory vesperal omniscribent silicize unleavened champer thiodiazole bladderwort foursquare overstudiousness imperceptivity eurythermal venialness cobeliever pleurotropous sangaree rYXnummi impugnation trailmaking naught autobiographist sud chorograph hoove dipsomaniacal �Pyrales dipsomaniacal incalculable noreast thermanesthesia Aplacentalia lyrebird symbiogenetically cheesecutter scrat oversand eucalypteol pyxie Triphora eulogization proauction temporomastoid pentafid antiadiaphorist underskin adatom archistome paunchy tartrous seeingness coadvice spiciferous wandoo endotheliomyoma unevoked cubby posttraumatic giantly theologal redesertion pictorially authorling Italical unrepealably Spatangoidea deaf Bushongo halloo Bushongo jirble gul atlantite poleax balanocele nummi unbashfulness prolificy</code></pre>
 
 * Running CDH Spark
 %可以在CM页面配置以下项目，需要重启对应服务
+实际上也可以通过在命令行中加上选项来直接运行SPARK，同样可以和Alluxio交互，见官方文档
 位置：CM-SPARK-Configuration-Spark Client Advanced Configuration Snippet (Safety Valve) for spark-conf/spark-defaults.conf
 <pre><code>spark.driver.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
 spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar</code></pre>
 位置：CM-YARN-Configuration-YARN Service Advanced Configuration Snippet (Safety Valve) for core-site.xml
-问题：CM页面查到Deploy的位置，/etc/spark/conf.cloudera.spark_on_yarn/yarn-conf/core-site.xml中，下面的配置会覆盖之前在Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml的配置，无需做此配置？
+问题：CM页面可以查到Deploy位置，/etc/spark/conf.cloudera.spark_on_yarn/yarn-conf/core-site.xml。下面的配置会覆盖之前在Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml的配置，我觉得无需做此配置？
 <pre><code></property>
 <property>
   <name>alluxio.zookeeper.enabled</name>
@@ -65,6 +66,7 @@ spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/cli
   <value>ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181</value>
 </property></code></pre>
 %"验证":https://github.com/WonderJingle/Learn_alluxio/wiki/spark_wordcount
+使用SPARK对存储在Alluxio的数据进行词频统计
 <pre><code>scala> val data = sc.textFile("alluxio:///testing/randomtext")
 scala> data.collect
 scala> val data2 = data.flatMap(line=>line.split(" ")).map(x=>(x,1)).reduceByKey(_+_)
@@ -113,13 +115,14 @@ data2.saveAsTextFile("alluxio:///sparkoutput/")</code></pre>
 (diatomaceous,5)
 (aurothiosulphuric,4)
 (,1)</code></pre>
+
 * Running CDH HIVE
-注意必须先配置MAPREDUCE，SPARK(可选），HIVE引擎需要
+注意必须先将MR与Alluxio做集成，然后再与HIVE集成（HIVE使用MR作为引擎哦）
 %可以在CM页面配置以下项目，需要重启对应服务
-问题：企业版的clinet包会导致HIVE无法创建数据库，我觉得是版本问题，调用编译好的对应Hadoop 3.0.0-cdh6.2.1版本的alluxio的jar包
+问题：企业版的clinet包会导致HIVE无法创建数据库（MR、SPARK没发现问题），我觉得是JAR包不支持（报错无效的类），因此下面我使用了编译好的对应Hadoop 3.0.0-cdh6.2.1版本的alluxio的jar包，编译对应版本的包见官方文档
 位置：CM-HIVE-Configuration-Hive Auxiliary JARs Directory
 <pre><code>/home/ubuntu/alluxio/client/</code></pre>
-%需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
+%在Alluxio节点中配置以下项目，需要重启Alluxio集群
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**每个节点都做一遍**//
 alluxio.master.security.impersonation.hive.users=*
 </code></pre>
