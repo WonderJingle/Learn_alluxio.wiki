@@ -36,8 +36,28 @@ alluxio.master.security.impersonation.yarn.users=*</code></pre>
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=1000 alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing_e/randomtext/</code></pre>
 
 * Running CDH Spark
-
-
+%可以在CM页面配置以下项目，需要重启对应服务
+位置：CM-SPARK-Configuration-Spark Client Advanced Configuration Snippet (Safety Valve) for spark-conf/spark-defaults.conf
+<pre><code>spark.driver.extraClassPath
+/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
+spark.executor.extraClassPath
+/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
+spark.driver.extraJavaOptions
+" -Dalluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181
+-Dalluxio.zookeeper.enabled=true"
+spark.executor.extraJavaOptions
+" -Dalluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181
+-Dalluxio.zookeeper.enabled=true"</code></pre>
+位置：CM-YARN-Configuration-YARN Service Advanced Configuration Snippet (Safety Valve) for core-site.xml
+<pre><code></property>
+<property>
+  <name>alluxio.zookeeper.enabled</name>
+  <value>true</value>
+</property>
+<property>
+  <name>alluxio.zookeeper.address</name>
+  <value>ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181</value>
+</property></code></pre>
 * Running CDH HIVE
 注意必须先配置MAPREDUCE，SPARK(可选），HIVE引擎需要
 %可以在CM页面配置以下项目，需要重启对应服务
