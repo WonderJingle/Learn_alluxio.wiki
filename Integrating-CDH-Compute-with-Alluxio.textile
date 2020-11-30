@@ -48,17 +48,9 @@ alluxio.master.security.impersonation.yarn.users=*</code></pre>
 * Running CDH Spark
 %可以在CM页面配置以下项目，需要重启对应服务
 位置：CM-SPARK-Configuration-Spark Client Advanced Configuration Snippet (Safety Valve) for spark-conf/spark-defaults.conf
-问题：已经在/etc/spark/conf.cloudera.spark_on_yarn/yarn-conf/core-site.xml中做过zookeeper的配置，这里不需要重复配置？
-<pre><code>spark.driver.extraClassPath
-/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
-spark.executor.extraClassPath
-/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
-spark.driver.extraJavaOptions
-" -Dalluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181
--Dalluxio.zookeeper.enabled=true"
-spark.executor.extraJavaOptions
-" -Dalluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181
--Dalluxio.zookeeper.enabled=true"</code></pre>
+<pre><code>spark.driver.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
+spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar
+spark.driver.extraJavaOptions="-Dalluxio.zookeeper.address=ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-</code></pre>
 位置：CM-YARN-Configuration-YARN Service Advanced Configuration Snippet (Safety Valve) for core-site.xml
 问题：CM页面查到Deploy的位置，/etc/spark/conf.cloudera.spark_on_yarn/yarn-conf/core-site.xml中，下面的配置会覆盖之前在Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml的配置，无需做此配置？
 <pre><code></property>
