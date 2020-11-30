@@ -176,7 +176,7 @@ INFO  : Completed compiling command(queryId=hive_20201130131020_db4e14ee-45d0-4d
 INFO  : Executing command(queryId=hive_20201130131020_db4e14ee-45d0-4dff-bd9e-4052bc2bf95f): SELECT * FROM u_user
 INFO  : Completed executing command(queryId=hive_20201130131020_db4e14ee-45d0-4dff-bd9e-4052bc2bf95f); Time taken: 0.001 seconds
 INFO  : OK</code></pre>
-<pre><code>DROP TABLE u_user</code></pre>
+<pre><code>DROP TABLE u_user;</code></pre>
 
 bq. 外部数据存入Alluxio,HIVE读取该数据并创建外部表
 <pre><code>CREATE EXTERNAL TABLE u_user (
