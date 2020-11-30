@@ -1,12 +1,14 @@
 * Reference:
 "Integrating CDH Compute with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/CDH.html
 "实操课4：Alluxio与上层计算框架的集成与配置":https://www.bilibili.com/video/BV15i4y1t7yo
+
 * Prerequisites
 You should already have "CDH&Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki installed
 <pre><code>
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs leader
 ip-10-0-0-80.us-east-2.compute.internal</code></pre>
+
 * Running CDH MapReduce
 %可以在CM页面配置以下项目，需要重启对应服务
 位置：CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml
@@ -29,5 +31,20 @@ ip-10-0-0-80.us-east-2.compute.internal</code></pre>
 %需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties
 alluxio.master.security.impersonation.yarn.users=*</code></pre>
-%验证：
+%验证
+"Running-CDH-MapReduce_randomtextwriter_in-alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki/Running-CDH-MapReduce_randomtextwriter_in-alluxio
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=1000 alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing_e/randomtext/</code></pre>
+
+* Running CDH Spark
+
+
+* Running CDH HIVE
+注意必须先配置MAPREDUCE，SPARK(可选），HIVE引擎需要
+%可以在CM页面配置以下项目，需要重启对应服务
+位置：CM-HIVE-Configuration-Hive Auxiliary JARs Directory
+<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/</code></pre>
+%需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
+<pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**每个节点都做一遍**//
+alluxio.master.security.impersonation.hive.users=*
+</code></pre>
+
