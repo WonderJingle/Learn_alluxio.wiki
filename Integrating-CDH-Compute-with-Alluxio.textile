@@ -63,6 +63,7 @@ spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/cli
 </property></code></pre>
 %验证
 实际上有两种方式去指定SPARK应用程序读写Alluxio文件所需的jar包，一种在指令中添加选项（如下），一种是添加两条配置到SPARK的配置文件中（如上）
+下面验证在容错模式运行的
 <pre><code>ubuntu@ip-10-0-0-66:~$spark-shell --master yarn --driver-class-path "/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar" --conf "spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar"
 scala>val data = sc.textFile("alluxio:///testing_e/randomtext")
 scala>:quit</code></pre>
