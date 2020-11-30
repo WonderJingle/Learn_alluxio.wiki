@@ -73,8 +73,9 @@ scala>:quit</code></pre>
 * Running CDH HIVE
 注意必须先配置MAPREDUCE，SPARK(可选），HIVE引擎需要
 %可以在CM页面配置以下项目，需要重启对应服务
+问题：企业版的clinet包会导致HIVE无法创建数据库，我觉得是版本问题，调用编译好的对应Hadoop 3.0.0-cdh6.2.1版本的alluxio的jar包
 位置：CM-HIVE-Configuration-Hive Auxiliary JARs Directory
-<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/</code></pre>
+<pre><code>/home/ubuntu/alluxio/client/</code></pre>
 %需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**每个节点都做一遍**//
 alluxio.master.security.impersonation.hive.users=*
