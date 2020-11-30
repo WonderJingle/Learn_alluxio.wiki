@@ -2,13 +2,14 @@
 "Integrating CDH Compute with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/CDH.html
 "实操课4：Alluxio与上层计算框架的集成与配置":https://www.bilibili.com/video/BV15i4y1t7yo
 * Prerequisites
-You should already have "Cloudera’s Distribution/Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki installed
+You should already have "CDH&Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki installed
 <pre><code>
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs leader
 ip-10-0-0-80.us-east-2.compute.internal</code></pre>
-* Configuring(CM WEBUI)
-CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml
+* Running CDH MapReduce
+%可以在CM页面配置以下项目，需要重启对应服务
+位置：CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml
 <pre><code><property>
   <name>fs.alluxio.impl</name>
   <value>alluxio.hadoop.FileSystem</value>
@@ -21,13 +22,12 @@ CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve)
   <name>alluxio.zookeeper.address</name>
   <value>ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181</value>
 </property></code></pre>
-CM-YARN(MR2 Included)-Configuration-Cluster-Gateway Client Environment Advanced Configuration Snippet (Safety Valve) for hadoop-env.sh
+位置：CM-YARN(MR2 Included)-Configuration-Cluster-Gateway Client Environment Advanced Configuration Snippet (Safety Valve) for hadoop-env.sh
 <pre><code>HADOOP_CLASSPATH=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar:${HADOOP_CLASSPATH}</code></pre>
-CM-YARN(MR2 Included)-Configuration-MR Application Classpath mapreduce.application.classpath
+位置：CM-YARN(MR2 Included)-Configuration-MR Application Classpath mapreduce.application.classpath
 <pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar</code></pre>
-CM-HIVE-Configuration-Hive Auxiliary JARs Directory
-<pre><code>/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/
-</code></pre>
-
-
-
+%需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
+<pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties
+alluxio.master.security.impersonation.yarn.users=*</code></pre>
+%验证：
+<pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=1000 alluxio://ip-10-0-0-80.us-east-2.compute.internal:19998/testing_e/randomtext/</code></pre>
