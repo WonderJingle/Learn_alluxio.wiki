@@ -127,8 +127,85 @@ data2.saveAsTextFile("alluxio:///sparkoutput/")</code></pre>
 alluxio.master.security.impersonation.hive.users=*
 </code></pre>
 %验证（注意我在下面的展示中使用HUE来进行HIVE的操作，简便哦）
-外部数据存入Alluxio,HIVE读取该数据并创建内部表
+bq. 外部数据存入Alluxio,HIVE读取该数据并创建内部表
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs mkdir /ml-100k
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs copyFromLocal ~/ml-100k/u.user alluxio:///ml-1
 00k
 </code></pre>
+<pre><code>CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k';</code></pre>
+<pre><code>INFO  : Compiling command(queryId=hive_20201130130746_ab5f3909-ce53-457b-a0b1-6877f5183174): CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k'
+INFO  : Semantic Analysis Completed
+INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=hive_20201130130746_ab5f3909-ce53-457b-a0b1-6877f5183174); Time taken: 0.043 seconds
+INFO  : Executing command(queryId=hive_20201130130746_ab5f3909-ce53-457b-a0b1-6877f5183174): CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hive_20201130130746_ab5f3909-ce53-457b-a0b1-6877f5183174); Time taken: 0.218 seconds
+INFO  : OK</code></pre>
+<pre><code>SELECT * FROM u_user</code></pre>
+<pre><code>INFO  : Compiling command(queryId=hive_20201130131020_db4e14ee-45d0-4dff-bd9e-4052bc2bf95f): SELECT * FROM u_user
+INFO  : Semantic Analysis Completed
+INFO  : Returning Hive schema: Schema(fieldSchemas:[FieldSchema(name:u_user.userid, type:int, comment:null), FieldSchema(name:u_user.age, type:int, comment:null), FieldSchema(name:u_user.gender, type:char(1), comment:null), FieldSchema(name:u_user.occupation, type:string, comment:null), FieldSchema(name:u_user.zipcode, type:string, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hive_20201130131020_db4e14ee-45d0-4dff-bd9e-4052bc2bf95f); Time taken: 0.088 seconds
+INFO  : Executing command(queryId=hive_20201130131020_db4e14ee-45d0-4dff-bd9e-4052bc2bf95f): SELECT * FROM u_user
+INFO  : Completed executing command(queryId=hive_20201130131020_db4e14ee-45d0-4dff-bd9e-4052bc2bf95f); Time taken: 0.001 seconds
+INFO  : OK</code></pre>
+<pre><code>DROP TABLE u_user</code></pre>
+
+bq. 外部数据存入Alluxio,HIVE读取该数据并创建外部表
+<pre><code>CREATE EXTERNAL TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|'
+STORED AS TEXTFILE
+LOCATION 'alluxio:///ml-100k';</code></pre>
+<pre><code>DROP TABLE u_user</code></pre>
+
+bq. 使用HDFS存储的数据创建HIVE内部表，与Alluxio交互 (施工中...）
+<pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ hdfs dfs -mkdir ml-100k
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$hdfs dfs -put ~/ml-100k/u.user ml-100k/</code></pre>
+<pre><code>CREATE TABLE u_user (
+userid INT,
+age INT,
+gender CHAR(1),
+occupation STRING,
+zipcode STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY '|';
+</code></pre>
+<pre><code>LOAD DATA INPATH '/user/ubuntu/ml-100k/u.user'
+OVERWRITE INTO TABLE u_user</code></pre>
+
+
+
+
