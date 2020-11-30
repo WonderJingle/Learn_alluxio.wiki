@@ -45,7 +45,7 @@ alluxio.master.security.impersonation.yarn.users=*</code></pre>
 使用MapReduce随机写入数据并存储到Alluxio
 注意输出目录地址alluxio:///testing/randomtext/，不指定主机名和端口号，可以验证是否启用并正确识别到Zookeeper的HA配置
 <pre><code>ubuntu@ip-10-0-0-80:~$ yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=1000 alluxio:///testing/randomtext/</code></pre>
-"运行结果":
+"运行结果":https://github.com/WonderJingle/Learn_alluxio/wiki/randomtextwriter
 
 * Running CDH Spark
 %可以在CM页面配置以下项目，需要重启对应服务
