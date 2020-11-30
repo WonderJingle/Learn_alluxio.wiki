@@ -41,11 +41,12 @@ Gateway_ip-10-0-0-202.us-east-2.compute.internal</code></pre>
 %需要在每个Alluxio节点中配置以下项目，需要重启Alluxio集群
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties
 alluxio.master.security.impersonation.yarn.users=*</code></pre>
-%验证
+%"验证":https://github.com/WonderJingle/Learn_alluxio/wiki/randomtextwriter
 使用MapReduce随机写入数据并存储到Alluxio
 注意输出目录地址alluxio:///testing/randomtext/，不指定主机名和端口号，可以验证是否启用并正确识别到Zookeeper的HA配置
 <pre><code>ubuntu@ip-10-0-0-80:~$ yarn jar /opt/cloudera/parcels/CDH/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar randomtextwriter -Dmapreduce.randomtextwriter.bytespermap=1000 alluxio:///testing/randomtext/</code></pre>
-"运行结果":https://github.com/WonderJingle/Learn_alluxio/wiki/randomtextwriter
+<pre><code>ubuntu@ip-10-0-0-66:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs tail /testing/randomtext/part-m-00015
+indric pondside bucketer expiscate pyxie metrocratic Vichyite speckedness galbulus mechanist feasibleness exploiter starer deepmost byroad supraoesophageal hysterolysis undeterring floatability wingable exprobratory vesperal omniscribent silicize unleavened champer thiodiazole bladderwort foursquare overstudiousness imperceptivity eurythermal venialness cobeliever pleurotropous sangaree rYXnummi impugnation trailmaking naught autobiographist sud chorograph hoove dipsomaniacal �Pyrales dipsomaniacal incalculable noreast thermanesthesia Aplacentalia lyrebird symbiogenetically cheesecutter scrat oversand eucalypteol pyxie Triphora eulogization proauction temporomastoid pentafid antiadiaphorist underskin adatom archistome paunchy tartrous seeingness coadvice spiciferous wandoo endotheliomyoma unevoked cubby posttraumatic giantly theologal redesertion pictorially authorling Italical unrepealably Spatangoidea deaf Bushongo halloo Bushongo jirble gul atlantite poleax balanocele nummi unbashfulness prolificy</code></pre>
 
 * Running CDH Spark
 %可以在CM页面配置以下项目，需要重启对应服务
@@ -63,13 +64,12 @@ spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/cli
   <name>alluxio.zookeeper.address</name>
   <value>ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181</value>
 </property></code></pre>
-%验证
+%"验证":https://github.com/WonderJingle/Learn_alluxio/wiki/spark_wordcount
 <pre><code>scala> val data = sc.textFile("alluxio:///testing/randomtext")
 scala> data.collect
 scala> val data2 = data.flatMap(line=>line.split(" ")).map(x=>(x,1)).reduceByKey(_+_)
 scala> data2.collect
 data2.saveAsTextFile("alluxio:///sparkoutput/")</code></pre>
-"运行过程":https://github.com/WonderJingle/Learn_alluxio/wiki/spark_wordcount
 <pre><code>ubuntu@ip-10-0-0-66:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs tail /sparkoutput/part-00002
 (beatable,7)
 (��figured,1)
