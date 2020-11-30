@@ -126,83 +126,9 @@ data2.saveAsTextFile("alluxio:///sparkoutput/")</code></pre>
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**每个节点都做一遍**//
 alluxio.master.security.impersonation.hive.users=*
 </code></pre>
-%验证
-将外部数据导入到alluxio，再由alluxio导入到HIVE,并查表。HIVE与HUE做了集成，可以很方便的操作HIVE数据库，下面展示HUE的操作和输出结果。
+%验证（注意我在下面的展示中使用HUE来进行HIVE的操作，简便哦）
+外部数据存入Alluxio,HIVE读取该数据并创建内部表
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs mkdir /ml-100k
-Successfully created directory /ml-100k
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs copyFromLocal ~/ml-100k/u.user alluxio:///ml-1
 00k
-Copied file:///home/ubuntu/ml-100k/u.user to alluxio:///ml-100k
 </code></pre>
-<pre><code>
-CREATE TABLE u_user (
-userid INT,
-age INT,
-gender CHAR(1),
-occupation STRING,
-zipcode STRING)
-ROW FORMAT DELIMITED
-FIELDS TERMINATED BY '|'
-STORED AS TEXTFILE
-LOCATION 'alluxio:///ml-100k'
-</code></pre>
-<pre><code>INFO  : Compiling command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c): CREATE TABLE u_user (
-userid INT,
-age INT,
-gender CHAR(1),
-occupation STRING,
-zipcode STRING)
-ROW FORMAT DELIMITED
-FIELDS TERMINATED BY '|'
-STORED AS TEXTFILE
-LOCATION 'alluxio:///ml-100k'
-INFO  : Semantic Analysis Completed
-INFO  : Returning Hive schema: Schema(fieldSchemas:null, properties:null)
-INFO  : Completed compiling command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c); Time taken: 0.522 seconds
-INFO  : Executing command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c): CREATE TABLE u_user (
-userid INT,
-age INT,
-gender CHAR(1),
-occupation STRING,
-zipcode STRING)
-ROW FORMAT DELIMITED
-FIELDS TERMINATED BY '|'
-STORED AS TEXTFILE
-LOCATION 'alluxio:///ml-100k'
-INFO  : Starting task [Stage-0:DDL] in serial mode
-INFO  : Completed executing command(queryId=hive_20201130090923_2d9d12c0-1ad3-4e68-877f-3c73b3814e5c); Time taken: 1.469 seconds
-INFO  : OK</code></pre>
-<pre><code>select * from u_user;</code></pre>
-<pre><code>INFO  : Compiling command(queryId=hive_20201130091255_f19e5c14-b2e4-4a7e-9cf7-6fe143bbb757): select * from u_user
-INFO  : Semantic Analysis Completed
-INFO  : Returning Hive schema: Schema(fieldSchemas:[FieldSchema(name:u_user.userid, type:int, comment:null), FieldSchema(name:u_user.age, type:int, comment:null), FieldSchema(name:u_user.gender, type:char(1), comment:null), FieldSchema(name:u_user.occupation, type:string, comment:null), FieldSchema(name:u_user.zipcode, type:string, comment:null)], properties:null)
-INFO  : Completed compiling command(queryId=hive_20201130091255_f19e5c14-b2e4-4a7e-9cf7-6fe143bbb757); Time taken: 0.321 seconds
-INFO  : Executing command(queryId=hive_20201130091255_f19e5c14-b2e4-4a7e-9cf7-6fe143bbb757): select * from u_user
-INFO  : Completed executing command(queryId=hive_20201130091255_f19e5c14-b2e4-4a7e-9cf7-6fe143bbb757); Time taken: 0.001 seconds
-INFO  : OK</code></pre>
-<pre><code>+----------------+-------------+----------------+--------------------+-----------------+
-| u_user.userid  | u_user.age  | u_user.gender  | u_user.occupation  | u_user.zipcode  |
-+----------------+-------------+----------------+--------------------+-----------------+
-| 1              | 24          | M              | technician         | 85711           |
-| 2              | 53          | F              | other              | 94043           |
-| 3              | 23          | M              | writer             | 32067           |
-| 4              | 24          | M              | technician         | 43537           |
-| 5              | 33          | F              | other              | 15213           |
-| 6              | 42          | M              | executive          | 98101           |
-| 7              | 57          | M              | administrator      | 91344           |
-| 8              | 36          | M              | administrator      | 05201           |
-| 9              | 29          | M              | student            | 01002           |
-| 10             | 53          | M              | lawyer             | 90703           |
-| 11             | 39          | F              | other              | 30329           |
-| 12             | 28          | F              | other              | 06405           |
-| 13             | 47          | M              | educator           | 29206           |
-| 14             | 45          | M              | scientist          | 55106           |
-| 15             | 49          | F              | educator           | 97301           |
-| 16             | 21          | M              | entertainment      | 10309           |
-| 17             | 30          | M              | programmer         | 06355           |
-| 18             | 35          | F              | other              | 37212           |
-| 19             | 40          | M              | librarian          | 02138           |
-| 20             | 42          | F              | homemaker          | 95660           |
-| 21             | 26          | M              | writer             | 30068           |</code></pre>
-
-
