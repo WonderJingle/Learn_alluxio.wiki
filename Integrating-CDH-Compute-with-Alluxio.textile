@@ -79,4 +79,11 @@ scala>:quit</code></pre>
 <pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT/conf$ vim ~/alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-site.properties //**每个节点都做一遍**//
 alluxio.master.security.impersonation.hive.users=*
 </code></pre>
+%验证
+<pre><code>ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs mkdir /ml-100k
+Successfully created directory /ml-100k
+ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs copyFromLocal ~/ml-100k/u.user alluxio:///ml-1
+00k
+Copied file:///home/ubuntu/ml-100k/u.user to alluxio:///ml-100k
+</code></pre>
 
