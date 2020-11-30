@@ -8,7 +8,17 @@ You should already have "CDH&Alluxio":https://github.com/WonderJingle/Learn_allu
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio-start.sh all SudoMount
 ubuntu@ip-10-0-0-80:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs leader
 ip-10-0-0-80.us-east-2.compute.internal</code></pre>
-
+HIVE Role_Instance:
+<pre><code>HiveServer2_ip-10-0-0-202.us-east-2.compute.internal
+HiveMetastoreServer_ip-10-0-0-202.us-east-2.compute.internal
+Gateway_ip-10-0-0-66.us-east-2.compute.internal
+Gateway_ip-10-0-0-230.us-east-2.compute.internal
+Gateway_ip-10-0-0-202.us-east-2.compute.internal</code></pre>
+SPARK Role_Instance:
+<pre><code>HistoryServer_ip-10-0-0-202.us-east-2.compute.internal
+Gateway_ip-10-0-0-66.us-east-2.compute.internal
+Gateway_ip-10-0-0-230.us-east-2.compute.internal
+Gateway_ip-10-0-0-202.us-east-2.compute.internal</code></pre>
 * Running CDH MapReduce
 %可以在CM页面配置以下项目，需要重启对应服务
 位置：CM-HDFS-Configuration-Cluster-wide Advanced Configuration Snippet (Safety Valve) for core-site.xml
