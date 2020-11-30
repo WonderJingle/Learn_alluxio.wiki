@@ -64,12 +64,55 @@ spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/cli
   <value>ip-10-0-0-80.us-east-2.compute.internal:2181,ip-10-0-0-28.us-east-2.compute.internal:2181,ip-10-0-0-62.us-east-2.compute.internal:2181</value>
 </property></code></pre>
 %验证
-实际上有两种方式去指定SPARK应用程序读写Alluxio文件所需的jar包，一种在指令中添加选项（如下），一种是添加两条配置到SPARK的配置文件中（如上）
-下面验证在容错模式运行的
-<pre><code>ubuntu@ip-10-0-0-66:~$spark-shell --master yarn --driver-class-path "/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar" --conf "spark.executor.extraClassPath=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT/client/alluxio-enterprise-2.5.0-SNAPSHOT-client.jar"
-scala>val data = sc.textFile("alluxio:///testing_e/randomtext")
-scala>:quit</code></pre>
-
+<pre><code>scala> val data = sc.textFile("alluxio:///testing/randomtext")
+scala> data.collect
+scala> val data2 = data.flatMap(line=>line.split(" ")).map(x=>(x,1)).reduceByKey(_+_)
+scala> data2.collect
+data2.saveAsTextFile("alluxio:///sparkoutput/")</code></pre>
+"运行结果":https://github.com/WonderJingle/Learn_alluxio/wiki/spark_wordcounthttps://github.com/WonderJingle/Learn_alluxio/wiki/spark_wordcount
+<pre><code>ubuntu@ip-10-0-0-66:~/alluxio-enterprise-2.5.0-SNAPSHOT$ ./bin/alluxio fs tail /sparkoutput/part-00002
+(beatable,7)
+(��figured,1)
+(eulogization,1)
+(comism,3)
+(pictorially,5)
+(retinize,2)
+(liberatress,3)
+(ipomoein,2)
+(hymnic,3)
+(meloplasty,2)
+(bonze,6)
+(wandoo,5)
+(thermochemically,6)
+(hysterogen,5)
+(devilwise,4)
+(�65mesymnion,1)
+(sud,5)
+(ovoviviparous,4)
+(euphemize,5)
+(��overbuilt,1)
+(�XWcircumzenithal,1)
+(sturdied,4)
+(pneumonalgia,3)
+(haply,3)
+(Fouquieria,2)
+(mendacity,3)
+(isopelletierin,3)
+(shibuichi,6)
+(yeelaman,2)
+(�A@sloped,1)
+(participatingly,2)
+(balanocele,9)
+(sviatonosite,4)
+(tristich,4)
+(tickleproof,1)
+(vinegarish,2)
+(�Zeternal,1)
+(Sebastian,3)
+(nigh,3)
+(diatomaceous,5)
+(aurothiosulphuric,4)
+(,1)</code></pre>
 * Running CDH HIVE
 注意必须先配置MAPREDUCE，SPARK(可选），HIVE引擎需要
 %可以在CM页面配置以下项目，需要重启对应服务
