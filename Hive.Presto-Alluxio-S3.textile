@@ -1,4 +1,10 @@
-本文档讨论如何-Mount a public AWS s3 bucket with Alluxio, and create a Hive table to be queried with Presto.
+We will talk about HOWTO-Mount a public AWS s3 bucket with Alluxio, and create(beeline) a Hive table to be queried with Presto.
+AWS s3 bucket s3://noaa-ghcn-pds/csv/
+<pre><code>Thinking about 3 questions below
+Describe the solution that you put together.
+What challenges did you have mounting the AWS data
+What challenges did you have creating the table?</code></pre>
+<pre><code>EMR+Alluxio/CDH5(HIVE)+Alluxio+Presto</code></pre>
 
 ***
 参考资料：
@@ -13,4 +19,5 @@
 "Docker overview":https://docs.docker.com/get-started/overview/
 
 ***
-P&H-A-S
+
+#  
