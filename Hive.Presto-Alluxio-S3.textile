@@ -7,7 +7,8 @@ What challenges did you have creating the table?</code></pre>
 <pre><code>idear:
 AMI=SandBox(Alluxio+Presto)/AMI=EMR+Alluxio/ME=CDH5(HIVE)+Alluxio+Presto,
 isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
-3 Q 3 Steps</code></pre>
+3 Q 3 Steps
+Add Q4 What challenges did you have Quering with Presto?-</code></pre>
 <pre><code></code></pre>
 
 ***
