@@ -1,12 +1,15 @@
 本文档讨论如何-Mount a public AWS s3 bucket with Alluxio, and create a Hive table to be queried with Presto.
 
 ***
-
 参考资料：
+"PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
 "Alluxio Presto Sandbox on AWS":https://docs.alluxio.io/ee/user/stable/en/cloud/Alluxio-Presto-AMI.html
 "Amazon Simple Storage Service 入门":https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/gsg/GetStartedWithS3.html
 "Running Alluxio with S3":https://docs.alluxio.io/ee/user/stable/en/ufs/S3.html
 "Running Presto with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Presto.html
 "Running Apache Hive with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Hive.html
+"Presto|Distributed SQL Query Engine for Big Data":https://prestodb.io/
+"Apache Hive":http://hive.apache.org/
 
-
+***
+P&H-A-S
