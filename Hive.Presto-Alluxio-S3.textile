@@ -8,7 +8,7 @@
 "Running Alluxio with S3":https://docs.alluxio.io/ee/user/stable/en/ufs/S3.html
 "Running Presto with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Presto.html
 "Running Apache Hive with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Hive.html
-"Presto|Distributed SQL Query Engine for Big Data":https://prestodb.io/
+"Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
 "Apache Hive":http://hive.apache.org/
 "Docker overview":https://docs.docker.com/get-started/overview/
 
