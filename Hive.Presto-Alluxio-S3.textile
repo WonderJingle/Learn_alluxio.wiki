@@ -4,10 +4,13 @@ AWS s3 bucket s3://noaa-ghcn-pds/csv/
 Describe the solution that you put together.
 What challenges did you have mounting the AWS data
 What challenges did you have creating the table?</code></pre>
-<pre><code>EMR+Alluxio/CDH5(HIVE)+Alluxio+Presto</code></pre>
+<pre><code>idear:
+AMI=SandBox(Alluxio+Presto)/AMI=EMR+Alluxio/ME=CDH5(HIVE)+Alluxio+Presto,
+isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/</code></pre>
+<pre><code></code></pre>
 
 ***
-参考资料：
+References：
 "PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
 "Alluxio Presto Sandbox on AWS":https://docs.alluxio.io/ee/user/stable/en/cloud/Alluxio-Presto-AMI.html
 "Amazon Simple Storage Service 入门":https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/gsg/GetStartedWithS3.html
