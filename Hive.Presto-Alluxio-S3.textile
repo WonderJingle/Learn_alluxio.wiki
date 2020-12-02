@@ -45,9 +45,10 @@ connector
 
 ***
 <pre><code>Q2:What challenges did you have mounting the AWS data
-noaa offical? aws&s3-noaa?
+noaa offical? aws&s3-noaa?head of means the first file of folder?
 </code></pre>
 
 
 ***
-<pre><code>Q3:What challenges did you have creating the table?</code></pre>
+<pre><code>Q3:What challenges did you have creating the table?
+compare my and doc need to declar file?</code></pre>
