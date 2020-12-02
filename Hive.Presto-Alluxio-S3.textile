@@ -44,13 +44,27 @@ Q1.3 How to put Hive and Presto together?
 connector
 "Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
 </code></pre>
-
+# Q1.1
+<pre><code>$ sudo vim /etc/profile
+set java environment
+JAVA_HOME=/usr/lib/jvm/java-8-oracle-cloudera
+JRE_HOME=/usr/lib/jvm/java-8-oracle-cloudera/jre
+CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib
+PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
+export JAVA_HOME JRE_HOME CLASSPATH PATH
+set alluxio environment
+ALLUXIO_HOME=/home/ubuntu/alluxio-enterprise-2.5.0-SNAPSHOT
+PATH=$PATH:$ALLUXIO_HOME/bin</code></pre>
+<pre><code>$ vim alluxio-enterprise-2.5.0-SNAPSHOT/conf/alluxio-env.sh
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle-cloudera</code></pre>
+<pre><code>$ sudo su - root
+$ </code></pre>
 # Q1.3
 <pre><code>Type PostgreSQL
 Database Hostname ip-10-0-0-159.us-east-2.compute.internal:7432
 Database Name hive4
 Username hive4
-Password OGpPa8SlsI
+Password 0SNVJJUCxl
 hive.metastore.port 9083
 
 </code></pre>
