@@ -13,20 +13,34 @@ Split Q into Q.q</code></pre>
 <pre><code>decide to use ___ achieve our goal</code></pre>
 
 ***
-References：
+References overview：
 "PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
 "Alluxio Presto Sandbox on AWS":https://docs.alluxio.io/ee/user/stable/en/cloud/Alluxio-Presto-AMI.html
 "Amazon Simple Storage Service 入门":https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/gsg/GetStartedWithS3.html
 "Running Alluxio with S3":https://docs.alluxio.io/ee/user/stable/en/ufs/S3.html
 "Running Presto with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Presto.html
 "Running Apache Hive with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Hive.html
-"Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
+"Presto":https://prestodb.io/
 "Apache Hive":http://hive.apache.org/
 "Docker overview":https://docs.docker.com/get-started/overview/
-"deploy and integrating CDH with Alluxio on aws ec-2":https://github.com/WonderJingle/Learn_alluxio/wiki
+"How to deploy CDH621 with Alluxio on aws ec-2?":https://github.com/WonderJingle/Learn_alluxio/wiki
 
 ***
+Q1:Describe the solution that you put together?
+<pre><code>QA1.1 How to put Alluxio and Hive together?Do i have to configure Hive to use Alluxio for its defaultFS?
+"Integrating CDH Compute with Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki/Integrating-CDH-Compute-with-Alluxio
+Q1.2 How to deploy Presto?
+"Deploying Presto":https://prestodb.io/docs/current/installation/deployment.html
+Q1.3 How to put Hive and Presto together?
+connector
+"Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
+</code></pre>
 
-<pre><code>Q1:Describe the solution that you put together?
-Q1.1 </code></pre>
+***
+<pre><code>Q2:What challenges did you have mounting the AWS data
+noaa offical? aws&s3-noaa?
+</code></pre>
 
+
+***
+<pre><code>Q3:What challenges did you have creating the table?</code></pre>
