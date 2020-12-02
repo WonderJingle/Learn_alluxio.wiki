@@ -11,7 +11,9 @@ isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
 Add Q4:What challenges did you have Quering with Presto?
 Split Q into Q.q
 Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud</code></pre>
-<pre><code>decide to use ___ achieve our goal</code></pre>
+<pre><code>decide to use ___ achieve our goal
+patha.EMR AND ALLUXIO AMI
+pathb.CDH5 AND ALLUXIO AND Presto</code></pre>
 
 ***
 References overview：
