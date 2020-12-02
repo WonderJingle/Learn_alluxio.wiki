@@ -11,14 +11,14 @@ isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
 Add Q4:What challenges did you have Quering with Presto?
 Split Q into Q.q
 Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud</code></pre>
-<pre><code>decide to use ___ achieve our goal
-patha.EMR AND ALLUXIO AMI
+<pre><code>decide to ___ achieve our goal
+patha.AMI=SandBox(Alluxio+Presto)
 pathb.CDH5 AND ALLUXIO AND Presto</code></pre>
 
 ***
 References overview：
 "PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
-"AWS EMR AND ALLUXIO AMI":https://www.alluxio.io/products/aws/aws-emr-tutorial-ami/
+"ALLUXIO-PRESTO SANDBOX AMI":https://www.alluxio.io/products/aws/alluxio-presto-sandbox-aws/
 "Amazon Simple Storage Service 入门":https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/gsg/GetStartedWithS3.html
 "Running Alluxio with S3":https://docs.alluxio.io/ee/user/stable/en/ufs/S3.html
 "Running Presto with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Presto.html
@@ -46,7 +46,13 @@ connector
 ***
 <pre><code>Q2:What challenges did you have mounting the AWS data
 noaa offical? aws&s3-noaa?head of means the first file of folder?
-</code></pre>
+Q2.1 How to mount S3?</code></pre>
+# Q2.1
+<pre><code>first you need to get accesskey, direct to https://console.aws.amazon.com/iam/home?region=us-east-2#/home
+Identity and Access Management (IAM)-Users-Administrator-securitycredentials-Accesskeys-Create and Copy</code></pre>
+<pre><code>$ alluxio fs mount --option aws.accessKeyId=AKIA4B43EOPQZ4ZENBM3 --option aws.secretKey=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 /mnt/  s3://noaa-ghcn-pds/csv/</code></pre>
+<pre><code></code></pre>
+
 
 
 ***
