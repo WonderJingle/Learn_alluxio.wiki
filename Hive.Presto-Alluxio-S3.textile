@@ -64,7 +64,7 @@ $ </code></pre>
 Database Hostname ip-10-0-0-159.us-east-2.compute.internal:7432
 Database Name hive4
 Username hive4
-Password 0SNVJJUCxl
+Password EVBQdH4RCZ
 hive.metastore.port 9083
 
 </code></pre>
