@@ -28,6 +28,7 @@ References overview：
 "EMR Offical Guide":https://docs.aws.amazon.com/zh_cn/emr/latest/ManagementGuide/emr-what-is-emr.html
 "HiveAmazonElasticMapReduce":https://cwiki.apache.org/confluence/display/Hive/HiveAmazonElasticMapReduce
 "AWS Command Line Interface":https://docs.aws.amazon.com/zh_cn/cli/latest/userguide/cli-chap-welcome.html
+"NOAA Global Historical Climatology Network Daily (GHCN-D)":https://registry.opendata.aws/noaa-ghcn/
 
 ***
 Q1:Describe the solution that you put together?
