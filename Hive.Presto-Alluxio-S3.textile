@@ -1,15 +1,16 @@
 We will talk about HOWTO-Mount a public AWS s3 bucket with Alluxio, and create(beeline) a Hive table to be queried with Presto.
 AWS s3 bucket s3://noaa-ghcn-pds/csv/
 <pre><code>Thinking about 3 questions below
-Describe the solution that you put together.
-What challenges did you have mounting the AWS data
-What challenges did you have creating the table?</code></pre>
+Q1:Describe the solution that you put together.
+Q2:What challenges did you have mounting the AWS data
+Q3:What challenges did you have creating the table?</code></pre>
 <pre><code>idear:
 AMI=SandBox(Alluxio+Presto)/AMI=EMR+Alluxio/ME=CDH5(HIVE)+Alluxio+Presto,
 isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
 3 Q 3 Steps
-Add Q4 What challenges did you have Quering with Presto?-</code></pre>
-<pre><code></code></pre>
+Add Q4:What challenges did you have Quering with Presto?
+Split Q into Q.q</code></pre>
+<pre><code>decide to use ME=CDH5(HIVE)+Alluxio+Presto achieve our goal</code></pre>
 
 ***
 References：
@@ -22,7 +23,10 @@ References：
 "Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
 "Apache Hive":http://hive.apache.org/
 "Docker overview":https://docs.docker.com/get-started/overview/
+"deploy and integrating CDH with Alluxio on aws ec-2":https://github.com/WonderJingle/Learn_alluxio/wiki
 
 ***
 
-#  
+<pre><code>Q1:Describe the solution that you put together?
+Q1.1 </code></pre>
+
