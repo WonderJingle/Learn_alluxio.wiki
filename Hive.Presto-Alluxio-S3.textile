@@ -59,6 +59,17 @@ PATH=$PATH:$ALLUXIO_HOME/bin</code></pre>
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle-cloudera</code></pre>
 <pre><code>$ sudo su - root
 $ </code></pre>
+<pre><code>hive.server2.enable.doAs=disabled
+HIVE_AUX_JARS_PATH=/home/ubuntu/alluxio/client/
+Name:  fs.defaultFS
+Value: alluxio:///
+$ alluxio fs mkdir /tmp
+$ alluxio fs mkdir /user/hive/warehouse
+$ alluxio fs chmod 775 /tmp
+$ alluxio fs chmod 775 /user/hive/warehouse
+$ alluxio fs chown hive:hive /user/hive/warehouse
+
+</code></pre>
 # Q1.3
 <pre><code>Type PostgreSQL
 Database Hostname ip-10-0-0-159.us-east-2.compute.internal:7432
