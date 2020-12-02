@@ -10,7 +10,7 @@ isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
 3 Q 3 Steps
 Add Q4:What challenges did you have Quering with Presto?
 Split Q into Q.q</code></pre>
-<pre><code>decide to use ME=CDH5(HIVE)+Alluxio+Presto achieve our goal</code></pre>
+<pre><code>decide to use ___ achieve our goal</code></pre>
 
 ***
 References：
