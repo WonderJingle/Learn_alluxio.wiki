@@ -13,7 +13,9 @@ Split Q into Q.q
 Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud</code></pre>
 <pre><code>decide to ___ achieve our goal
 patha.AMI=SandBox(Alluxio+Presto)
-pathb.CDH5 AND ALLUXIO AND Presto</code></pre>
+pathb.CDH6(Hive use Alluxio for defaultFs) AND ALLUXIO AND Presto</code></pre>
+pathd.CDH5(Hive use HDFS for defaultFs) AND ALLUXIO AND Presto
+pathe.EMR+Alluxio(Presto)
 
 ***
 References overview：
