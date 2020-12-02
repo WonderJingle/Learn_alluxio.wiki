@@ -10,7 +10,7 @@ isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
 3 Q 3 Steps
 Add Q4:What challenges did you have Quering with Presto?
 Split Q into Q.q
-Search information and Crash learning(modelthinking) on concept of backgroud</code></pre>
+Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud</code></pre>
 <pre><code>decide to use ___ achieve our goal</code></pre>
 
 ***
