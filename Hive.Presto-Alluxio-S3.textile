@@ -16,7 +16,7 @@ Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of
 ***
 References overview：
 "PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
-"Alluxio Presto Sandbox on AWS":https://docs.alluxio.io/ee/user/stable/en/cloud/Alluxio-Presto-AMI.html
+"AWS EMR AND ALLUXIO AMI":https://www.alluxio.io/products/aws/aws-emr-tutorial-ami/
 "Amazon Simple Storage Service 入门":https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/gsg/GetStartedWithS3.html
 "Running Alluxio with S3":https://docs.alluxio.io/ee/user/stable/en/ufs/S3.html
 "Running Presto with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Presto.html
@@ -25,6 +25,9 @@ References overview：
 "Apache Hive":http://hive.apache.org/
 "Docker overview":https://docs.docker.com/get-started/overview/
 "How to deploy CDH621 with Alluxio on aws ec-2?":https://github.com/WonderJingle/Learn_alluxio/wiki
+"EMR Offical Guide":https://docs.aws.amazon.com/zh_cn/emr/latest/ManagementGuide/emr-what-is-emr.html
+"HiveAmazonElasticMapReduce":https://cwiki.apache.org/confluence/display/Hive/HiveAmazonElasticMapReduce
+"AWS Command Line Interface":https://docs.aws.amazon.com/zh_cn/cli/latest/userguide/cli-chap-welcome.html
 
 ***
 Q1:Describe the solution that you put together?
