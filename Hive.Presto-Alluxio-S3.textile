@@ -45,6 +45,16 @@ connector
 "Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
 </code></pre>
 
+# Q1.3
+<pre><code>Type PostgreSQL
+Database Hostname ip-10-0-0-159.us-east-2.compute.internal:7432
+Database Name hive4
+Username hive4
+Password OGpPa8SlsI
+hive.metastore.port 9083
+
+</code></pre>
+
 ***
 <pre><code>Q2:What challenges did you have mounting the AWS data
 noaa offical? aws&s3-noaa?head of means the first file of folder?
