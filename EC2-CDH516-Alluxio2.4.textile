@@ -5,6 +5,8 @@ Prerequisites
 "Amazon EC2":https://docs.aws.amazon.com/zh_cn/AWSEC2/latest/UserGuide/concepts.html
 "Alluxio Software Requirements":https://docs.alluxio.io/ee/user/stable/en/deploy/Requirements.html
 "CDH 5 and Cloudera Manager 5 Requirements and Supported Versions":https://docs.cloudera.com/documentation/enterprise/release-notes/topics/rn_consolidated_pcm.html#c516_supported_os
+"Cloudera Installation Guide":https://docs.cloudera.com/documentation/enterprise/5-16-x/topics/installation.html
+
 # VPC
 <pre><code>LearnAlluxio
 ElasticIP:3.12.253.153 3.140.109.133
@@ -19,10 +21,10 @@ Subnet:LearnAlluxio
 Size:30GB
 </code></pre>
 <pre><code>
-cm ip-10-0-0-91.us-east-2.compute.internal PublicIP:3.12.253.153
-master ip-10-0-0-107.us-east-2.compute.internal PublicIP:3.140.109.133
-worker ip-10-0-0-136.us-east-2.compute.internal
-worker ip-10-0-0-201.us-east-2.compute.internal
-worker ip-10-0-0-56.us-east-2.compute.internal</code></pre>
+cm ip-10-0-0-10.us-east-2.compute.internal PublicIP:3.12.253.153
+master ip-10-0-0-44.us-east-2.compute.internal PublicIP:3.140.109.133
+worker1 ip-10-0-0-58.us-east-2.compute.internal
+worker2 ip-10-0-0-84.us-east-2.compute.internal
+worker3 ip-10-0-0-173.us-east-2.compute.internal</code></pre>
 # basic configuration, you need to do this on all node
 <pre><code>$ sudo vi /etc/selinux/config</code></pre>
