@@ -1,3 +1,4 @@
+Presto Hive Connector only support CDH5, Alluxio Enterprise support CDH5, Alluxio support JDK8, so i decide to...
 
 ***
 Prerequisites
@@ -5,16 +6,17 @@ Prerequisites
 "Amazon EC2":https://docs.aws.amazon.com/zh_cn/AWSEC2/latest/UserGuide/concepts.html
 "Alluxio Software Requirements":https://docs.alluxio.io/ee/user/stable/en/deploy/Requirements.html
 "CDH 5 and Cloudera Manager 5 Requirements and Supported Versions":https://docs.cloudera.com/documentation/enterprise/release-notes/topics/rn_consolidated_pcm.html#c516_supported_os
+"Presto Hive Connector":https://prestodb.io/docs/current/connector/hive.html
 "Cloudera Installation Guide":https://docs.cloudera.com/documentation/enterprise/5-16-x/topics/installation.html
 
 # VPC
 <pre><code>LearnAlluxio
-ElasticIP:3.12.253.153 3.140.109.133
+ElasticIP:
 SecurityGroup(LearnAlluxioSG):vpc-0f6f919dc175e29ad*make sure choose the right VPC/Inbound[your ip and LearnAlluxio Group]/Outbound[all]</code></pre>
 # EC2-Instance
 <pre><code>RHEL-7.2_HVM-20161025-x86_64-1-Hourly2-GP2 - ami-0a33696f
 m4.xlarge
-Number of instances:5
+Number of instances:4
 Network:LearnAlluxio
 Subnet:LearnAlluxio
 *Auto-assign Public IP:Enable
