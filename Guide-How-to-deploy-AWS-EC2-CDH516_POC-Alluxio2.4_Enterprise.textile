@@ -1,6 +1,26 @@
+
+***
+Prerequisites
+"VPC with a single public subnet":https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario1.html
 "Alluxio Software Requirements":https://docs.alluxio.io/ee/user/stable/en/deploy/Requirements.html
 "CDH 5 and Cloudera Manager 5 Requirements and Supported Versions":https://docs.cloudera.com/documentation/enterprise/release-notes/topics/rn_consolidated_pcm.html#c516_supported_os
+# VPC
+<pre><code>LearnAlluxio
+ElasticIP:3.12.253.153 3.140.109.133
+SecurityGroup(LearnAlluxioSG):vpc-0f6f919dc175e29ad*make sure choose the right VPC/Inbound[your ip and LearnAlluxio Group]/Outbound[all]</code></pre>
+# EC2-Instance
 <pre><code>RHEL-7.2_HVM-20161025-x86_64-1-Hourly2-GP2 - ami-0a33696f
 m4.xlarge
+Number of instances:5
+Network:LearnAlluxio
+Subnet:LearnAlluxio
+*Auto-assign Public IP:Enable
+Size:30GB
 </code></pre>
-CDH516_POC
+<pre><code>
+CM ip-10-0-0-91.us-east-2.compute.internal PublicIP:3.12.253.153
+Master ip-10-0-0-107.us-east-2.compute.internal PublicIP:3.140.109.133
+Worker1 ip-10-0-0-136.us-east-2.compute.internal
+Worker2 ip-10-0-0-201.us-east-2.compute.internal
+Worker3 ip-10-0-0-56.us-east-2.compute.internal</code></pre>
+# basic configuration
