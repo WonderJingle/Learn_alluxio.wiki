@@ -4,6 +4,7 @@ Prerequisites
 "VPC with a single public subnet":https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario1.html
 "Alluxio Software Requirements":https://docs.alluxio.io/ee/user/stable/en/deploy/Requirements.html
 "CDH 5 and Cloudera Manager 5 Requirements and Supported Versions":https://docs.cloudera.com/documentation/enterprise/release-notes/topics/rn_consolidated_pcm.html#c516_supported_os
+"aws linux-static-hostname-rhel7-centos7":https://aws.amazon.com/cn/premiumsupport/knowledge-center/linux-static-hostname-rhel7-centos7/
 # VPC
 <pre><code>LearnAlluxio
 ElasticIP:3.12.253.153 3.140.109.133
