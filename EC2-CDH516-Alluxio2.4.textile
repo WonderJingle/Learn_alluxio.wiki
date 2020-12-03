@@ -15,18 +15,18 @@ ElasticIP:
 SecurityGroup(LearnAlluxioSG):vpc-0f6f919dc175e29ad*make sure choose the right VPC/Inbound[your ip and LearnAlluxio Group]/Outbound[all]</code></pre>
 # EC2-Instance
 <pre><code>RHEL-7.2_HVM-20161025-x86_64-1-Hourly2-GP2 - ami-0a33696f
-m4.xlarge
-Number of instances:4
+m4.xlarge*4 m4.2xlarge*1
+Number of instances:5
 Network:LearnAlluxio
 Subnet:LearnAlluxio
 *Auto-assign Public IP:Enable
-Size:30GB
+Size:30GB*4+50GB
 </code></pre>
 <pre><code>
-cm ip-10-0-0-10.us-east-2.compute.internal PublicIP:3.12.253.153
-master ip-10-0-0-44.us-east-2.compute.internal PublicIP:3.140.109.133
-worker1 ip-10-0-0-58.us-east-2.compute.internal
-worker2 ip-10-0-0-84.us-east-2.compute.internal
-worker3 ip-10-0-0-173.us-east-2.compute.internal</code></pre>
+master1 ip-10-0-0-48.us-east-2.compute.internal
+master2 ip-10-0-0-55.us-east-2.compute.internal
+worker1 ip-10-0-0-102.us-east-2.compute.internal
+worker2 ip-10-0-0-126.us-east-2.compute.internal
+worker3 ip-10-0-0-240.us-east-2.compute.internal</code></pre>
 # basic configuration, you need to do this on all node
 <pre><code>$ sudo vi /etc/selinux/config</code></pre>
