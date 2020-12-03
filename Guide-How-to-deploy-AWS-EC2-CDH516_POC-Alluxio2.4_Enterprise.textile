@@ -1,0 +1,6 @@
+"Alluxio Software Requirements":https://docs.alluxio.io/ee/user/stable/en/deploy/Requirements.html
+"CDH 5 and Cloudera Manager 5 Requirements and Supported Versions":https://docs.cloudera.com/documentation/enterprise/release-notes/topics/rn_consolidated_pcm.html#c516_supported_os
+<pre><code>RHEL-7.2_HVM-20161025-x86_64-1-Hourly2-GP2 - ami-0a33696f
+m4.xlarge
+</code></pre>
+CDH516_POC
