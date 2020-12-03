@@ -29,4 +29,22 @@ worker1 ip-10-0-0-102.us-east-2.compute.internal
 worker2 ip-10-0-0-126.us-east-2.compute.internal
 worker3 ip-10-0-0-240.us-east-2.compute.internal</code></pre>
 # basic configuration, you need to do this on all node
-<pre><code>$ sudo vi /etc/selinux/config</code></pre>
+<pre><code>sudo vi /etc/selinux/config</code></pre>
+<pre><code>ssh-keygen -t rsa
+ssh -i learnalluxio.pem ec2-user@ip-10-0-0-55 mkdir -p .ssh
+cat .ssh/id_rsa.pub | ssh -i learnalluxio.pem ec2-user@ip-10-0-0-55 'cat >> .ssh/authorized_keys'
+</code></pre>
+
+***
+Installing Cloudera Manager and CDH
+# Step 2: Install Java Development Kit
+<pre><code>sudo mkdir /usr/java
+sudo chown ec2-user:ec2-user /usr/java
+sudo vi /etc/profile
+source /etc/profile</code></pre>
+<pre><code>set java environment  
+JAVA_HOME=/usr/java/jdk1.8.0_144 
+JRE_HOME=/usr/java/jdk1.8.0_144/jre  
+CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib  
+PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin  
+export JAVA_HOME JRE_HOME CLASSPATH PATH</code></pre>
