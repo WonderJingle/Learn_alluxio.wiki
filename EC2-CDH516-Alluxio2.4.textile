@@ -72,3 +72,6 @@ Cloudera Navigator Metadata Server,navms,navms
 Oozie,oozie,oozie</code></pre>
 # Step 5: Set up the Cloudera Manager Database
 <pre><code>sudo /usr/share/cmf/schema/scm_prepare_database.sh mysql scm scm</code></pre>
+# Step 6: Install CDH and Other Software
+<pre><code>sudo systemctl start cloudera-scm-server</code></pre>
+<pre><code>sudo tail -f /var/log/cloudera-scm-server/cloudera-scm-server.log</code></pre>
