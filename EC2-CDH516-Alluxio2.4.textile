@@ -79,3 +79,12 @@ Oozie,oozie,oozie</code></pre>
 # Step 6: Install CDH and Other Software
 <pre><code>sudo systemctl start cloudera-scm-server</code></pre>
 <pre><code>sudo tail -f /var/log/cloudera-scm-server/cloudera-scm-server.log</code></pre>
+# HIVE
+Reference: Cloudera Administrator Training for Apache Hadoop: Hands-On Exercises
+hive.metastore.port = 9083
+<pre><code>Hive Metastore Server ip-10-0-0-48.us-east-2.compute.internal
+HiveServer2 ip-10-0-0-48.us-east-2.compute.internal
+GateWay ip-10-0-0-102.us-east-2.compute.internal
+GateWay ip-10-0-0-126.us-east-2.compute.internal
+GateWay ip-10-0-0-240.us-east-2.compute.internal</code></pre>
+
