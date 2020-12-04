@@ -54,9 +54,21 @@ JRE_HOME=/usr/java/jdk1.8.0_144/jre
 CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib  
 PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin  
 export JAVA_HOME JRE_HOME CLASSPATH PATH</code></pre>
-#
+# Step 4: Install and Configure MySQL for Cloudera Software
 mysql-community-server.x86_64 0:5.6.50-2.el7
 Cloudera recommends using only version mysql-connector-java-5.1.49.tar.gz of the JDBC driver.
 <pre><code>sudo cp /etc/my.cnf /etc/my.cnf.backup</code></pre>
 <pre><code>user:root password:mysql
 *not secure just for study</code></pre>
+<pre><code>Service,Database,User=Password
+Cloudera Manager Server,scm,scm
+Activity Monitor,amon,amon
+Reports Manager,rman,rman
+Hue,hue,hue
+*Hive Metastore Server,metastore,hive
+Sentry Server,sentry,sentry
+Cloudera Navigator Audit Server,nav,nav
+Cloudera Navigator Metadata Server,navms,navms
+Oozie,oozie,oozie</code></pre>
+# Step 5: Set up the Cloudera Manager Database
+<pre><code>sudo /usr/share/cmf/schema/scm_prepare_database.sh mysql scm scm</code></pre>
