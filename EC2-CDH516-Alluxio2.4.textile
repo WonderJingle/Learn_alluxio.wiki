@@ -113,3 +113,6 @@ No rows selected (0.129 seconds)
 0: jdbc:hive2://ip-10-0-0-48.us-east-2.comput> !quit
 Closing: 0: jdbc:hive2://ip-10-0-0-48.us-east-2.compute.internal:10000</code></pre>
 
+***
+Deploy an Alluxio Cluster with a Single Master
+"offical guide":https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-Cluster.html
