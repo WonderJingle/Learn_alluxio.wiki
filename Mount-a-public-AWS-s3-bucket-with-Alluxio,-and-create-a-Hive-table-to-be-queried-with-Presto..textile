@@ -1,4 +1,4 @@
-We will talk about HOWTO-Mount a public AWS s3 bucket with Alluxio, and create(beeline) a Hive table to be queried with Presto.
+We will talk about archieve our goal.
 AWS s3 bucket s3://noaa-ghcn-pds/csv/
 <pre><code>Thinking about 3 questions below
 Q1:Describe the solution that you put together.
