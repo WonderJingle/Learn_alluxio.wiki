@@ -118,11 +118,12 @@ Deploy an Alluxio Cluster with a Single Master(alluxio-enterprise-2.5.0-SNAPSHOT
 "offical guide":https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-Cluster.html
 "HA.Alluxio.CDH":https://github.com/WonderJingle/Learn_alluxio/wiki
 "UFS=HDFS":https://docs.alluxio.io/ee/user/stable/en/ufs/HDFS.html
+"HDFS Permissions Guide":https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsPermissionsGuide.html
 
 # Basic Setup
 <pre><code>conf/alluxio-site.properties
 alluxio.master.hostname=ip-10-0-0-48.us-east-2.compute.internal
-alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-48.us-east-2.compute.internal:8020/alluxio/root/</code></pre>
+alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-48.us-east-2.compute.internal:8020/user/alluxio/root/</code></pre>
 <pre><code>conf/masters
 ip-10-0-0-48.us-east-2.compute.internal</code></pre>
 <pre><code>conf/workers
