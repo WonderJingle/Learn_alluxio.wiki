@@ -114,5 +114,26 @@ No rows selected (0.129 seconds)
 Closing: 0: jdbc:hive2://ip-10-0-0-48.us-east-2.compute.internal:10000</code></pre>
 
 ***
-Deploy an Alluxio Cluster with a Single Master
+Deploy an Alluxio Cluster with a Single Master(alluxio-enterprise-2.5.0-SNAPSHOT)
 "offical guide":https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-Cluster.html
+"HA.Alluxio.CDH":https://github.com/WonderJingle/Learn_alluxio/wiki
+"UFS=HDFS":https://docs.alluxio.io/ee/user/stable/en/ufs/HDFS.html
+
+# Basic Setup
+<pre><code>conf/alluxio-site.properties
+alluxio.master.hostname=ip-10-0-0-48.us-east-2.compute.internal
+alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-48.us-east-2.compute.internal:8020/alluxio/root/</code></pre>
+<pre><code>conf/masters
+ip-10-0-0-48.us-east-2.compute.internal</code></pre>
+<pre><code>conf/workers
+ip-10-0-0-102.us-east-2.compute.internal
+ip-10-0-0-126.us-east-2.compute.internal
+ip-10-0-0-240.us-east-2.compute.internal</code></pre>
+<pre><code>conf/alluxio-env.sh
+export JAVA_HOME=/usr/java/jdk1.8.0_144</code></pre>
+<pre><code></code></pre>
+# Start an Alluxio Cluster
+ec2-user belongs to supergroup of hdfs, dfs.permissions.supergroup=supergroup
+<pre><code>sudo -u hdfs hdfs dfs -chown ec2-user /user/alluxio
+hdfs dfs -mkdir /user/alluxio/root</code></pre>
+<pre><code></code></pre>
