@@ -1,6 +1,6 @@
 Presto Hive Connector only support CDH5, Alluxio Enterprise support CDH5, Alluxio support JDK8, so i decide to...
-
-***
+!!!You should check Alluxio lib first, decide to choose the suitable version of CDH!!!but we will talk about I choose the wrong version...still
+*** 
 Prerequisites
 "VPC with a single public subnet":https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario1.html
 "Amazon EC2":https://docs.aws.amazon.com/zh_cn/AWSEC2/latest/UserGuide/concepts.html
@@ -113,17 +113,28 @@ No rows selected (0.129 seconds)
 0: jdbc:hive2://ip-10-0-0-48.us-east-2.comput> !quit
 Closing: 0: jdbc:hive2://ip-10-0-0-48.us-east-2.compute.internal:10000</code></pre>
 
+
 ***
-Deploy an Alluxio Cluster with a Single Master
+Problem:version of Alluxio doesn't fit version of CDH5.16
+alluxio-enterprise-2.5.0-SNAPSHOT fit CDH5.14 (contain alluxio-underfs-cdh-5.14-enterprise-2.5.0-SNAPSHOT.jar)
 "Installing Apache Maven":https://maven.apache.org/install.html
 "Building Alluxio From Source":https://docs.alluxio.io/os/user/stable/en/contributor/Building-Alluxio-From-Source.html#hadoop-distribution-support
+# patha.build alluxio and copy lib to enterprise
+<pre><code>git checkout v2.4.1
+mvn install -Phadoop-2 -Dhadoop.version=2.6.0-cdh5.16.2 -DskipTests
+cp alluxio/lib/* alluxio-enterprise-2.5.0-SNAPSHOT/lib</code></pre>
+# pathb.install CDH5.14 through CM5.16.2, it's ok CM can manage lower version of CDH
+<pre><code>CM home page-Host-Parcels-Configuration-add"https://archive.cloudera.com/cdh5/parcels/5.14/"-Download</code></pre>
+<pre><code>stop and delete all service, stop cloudera-scm-agent on all host, remove all host from cm, delete cluster, sudo rm -rf /dfs/,add new cluster</code></pre>
+
+***
+Deploy an Alluxio Cluster with a Single Master
+"Alluxio Cluster":https://docs.alluxio.io/ee/user/stable/en/deploy/Running-Alluxio-On-a-Cluster.html
 "HA.Alluxio.CDH":https://github.com/WonderJingle/Learn_alluxio/wiki
 "UFS=HDFS":https://docs.alluxio.io/ee/user/stable/en/ufs/HDFS.html
 "HDFS Permissions Guide":https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsPermissionsGuide.html
 
 # Basic Setup
-<pre><code>git checkout v2.4.1
-mvn install -Phadoop-2 -Dhadoop.version=2.6.0-cdh5.16.2 -DskipTests</code></pre>
 <pre><code>conf/alluxio-site.properties
 alluxio.master.hostname=ip-10-0-0-48.us-east-2.compute.internal
 alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-48.us-east-2.compute.internal:8020/user/alluxio/root/</code></pre>
