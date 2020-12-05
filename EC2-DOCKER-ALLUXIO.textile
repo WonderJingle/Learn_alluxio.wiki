@@ -122,7 +122,7 @@ OK
     | S                    |
 +-------------------+--------------------+------------------------+------------------------+----------------------+----------------------+----------------------+
 10 rows selected (0.149 seconds)</code></pre>
-# 
+# Query the table using presto client
 <pre><code>presto --catalog hive --debug</code></pre>
 <pre><code>presto> use alluxio;</code></pre>
 <pre><code>presto:alluxio> select * from s3_test_table;
