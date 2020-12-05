@@ -1,0 +1,151 @@
+an easy way to start with Alluxio
+
+***
+Reference:
+"Install Docker Engine on Ubuntu":https://docs.docker.com/engine/install/ubuntu/
+"GET STARTED WITH THE ALLUXIO – PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
+"GettingStarted":https://cwiki.apache.org/confluence/display/Hive/GettingStarted#GettingStarted-RunningHiveServer2andBeeline.1
+It's simple but make sure you run command with sudo or login as root.
+# Mount the S3 bucket above onto the Alluxio folder /mnt
+<pre><code>alluxio fs mount --option aws.accessKeyId=AKIA4B43EOPQZ4ZENBM3 --option aws.secretKey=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 /mnt/  s3://noaa-ghcn-pds/csv/</code></pre>
+# Make a copy of the “head” of 2020.csv into the Alluxio folder /scale2/noaa
+<pre><code>alluxio fs copyToLocal /mnt/2020.csv ~</code></pre>
+<pre><code>head 2020.csv
+AE000041196,20200101,TMIN,168,,,S,
+AE000041196,20200101,PRCP,0,D,,S,
+AE000041196,20200101,TAVG,211,H,,S,
+AEM00041194,20200101,PRCP,0,,,S,
+AEM00041194,20200101,TAVG,217,H,,S,
+AEM00041217,20200101,TAVG,205,H,,S,
+AEM00041218,20200101,TMIN,148,,,S,
+AEM00041218,20200101,TAVG,199,H,,S,
+AFM00040948,20200101,TAVG,-4,H,,S,
+AFM00040990,20200101,TMAX,174,,,S,</code></pre>
+<pre><code>head 2020.csv > 2020_head.csv</code></pre>
+<pre><code>alluxio fs mkdir /scale2/noaa</code></pre>
+<pre><code>alluxio fs copyFromLocal 2020_head.csv /scale2/noaa</code></pre>
+# Using beeline, create a table representing the the CSV data with the following
+<pre><code>[root@23b36f7d844a ~]# beeline -u jdbc:hive2://
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.6.2.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-log4j12-1.7.10.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://
+20/12/05 13:44:55 [main]: WARN session.SessionState: METASTORE_FILTER_HOOK will be ignored, since hive.security.authorization.manager is set to instance of HiveAuthorizerFactory.
+20/12/05 13:44:56 INFO DataNucleus.Persistence: Property hive.metastore.integral.jdo.pushdown unknown - will be ignored
+20/12/05 13:44:56 INFO DataNucleus.Persistence: Property datanucleus.cache.level2 unknown - will be ignored
+Connected to: Apache Hive (version 2.3.5)
+Driver: Hive JDBC (version 2.3.5)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+Beeline version 2.3.5 by Apache Hive
+0: jdbc:hive2://> show databases;
+OK
+20/12/05 13:45:08 INFO Configuration.deprecation: mapred.input.dir is deprecated. Instead, use mapreduce.input.fileinputformat.inputdir
+20/12/05 13:45:08 INFO mapred.FileInputFormat: Total input files to process : 1
++----------------+
+| database_name  |
++----------------+
+| alluxio        |
+| default        |
++----------------+
+2 rows selected (1.427 seconds)
+0: jdbc:hive2://></code></pre>
+<pre><code>use alluxio;
+create external table s3_test_table (id string, ymd int, element string, measure int, mflag string, qflag string, sflag string)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+ESCAPED BY '\\'
+LINES TERMINATED BY '\n'
+STORED AS TEXTFILE
+location 'alluxio://localhost:19998/scale2/noaa'
+</code></pre>
+<pre><code>0: jdbc:hive2://> show tables;
+OK
+20/12/05 13:48:02 INFO mapred.FileInputFormat: Total input files to process : 1
++-------------------------+
+|        tab_name         |
++-------------------------+
+| call_center             |
+| catalog_page            |
+| catalog_returns         |
+| catalog_sales           |
+| customer                |
+| customer_address        |
+| customer_demographics   |
+| date_dim                |
+| household_demographics  |
+| income_band             |
+| inventory               |
+| item                    |
+| promotion               |
+| reason                  |
+| s3_test_table           |
+| ship_mode               |
+| store                   |
+| store_returns           |
+| store_sales             |
+| time_dim                |
+| warehouse               |
+| web_page                |
+| web_returns             |
+| web_sales               |
+| web_site                |
++-------------------------+
+25 rows selected (0.105 seconds)</code></pre>
+<pre><code>0: jdbc:hive2://> select * from s3_test_table;
+OK
+20/12/05 14:11:01 INFO mapred.FileInputFormat: Total input files to process : 1
+20/12/05 14:11:01 [7b5d8fa3-ca48-4367-8a81-0f972ac4bc46 main]: WARN lazy.LazyStruct: Extra bytes detected at the end of the row! Ignoring similar problems.
++-------------------+--------------------+------------------------+------------------------+----------------------+----------------------+----------------------+
+| s3_test_table.id  | s3_test_table.ymd  | s3_test_table.element  | s3_test_table.measure  | s3_test_table.mflag  | s3_test_table.qflag  | s3_test_table.sflag  |
++-------------------+--------------------+------------------------+------------------------+----------------------+----------------------+----------------------+
+| AE000041196       | 20200101           | TMIN                   | 168                    |                      |
+    | S                    |
+| AE000041196       | 20200101           | PRCP                   | 0                      | D                    |
+    | S                    |
+| AE000041196       | 20200101           | TAVG                   | 211                    | H                    |
+    | S                    |
+| AEM00041194       | 20200101           | PRCP                   | 0                      |                      |
+    | S                    |
+| AEM00041194       | 20200101           | TAVG                   | 217                    | H                    |
+    | S                    |
+| AEM00041217       | 20200101           | TAVG                   | 205                    | H                    |
+    | S                    |
+| AEM00041218       | 20200101           | TMIN                   | 148                    |                      |
+    | S                    |
+| AEM00041218       | 20200101           | TAVG                   | 199                    | H                    |
+    | S                    |
+| AFM00040948       | 20200101           | TAVG                   | -4                     | H                    |
+    | S                    |
+| AFM00040990       | 20200101           | TMAX                   | 174                    |                      |
+    | S                    |
++-------------------+--------------------+------------------------+------------------------+----------------------+----------------------+----------------------+
+10 rows selected (0.149 seconds)</code></pre>
+# 
+<pre><code>presto --catalog hive --debug</code></pre>
+<pre><code>presto> use alluxio;</code></pre>
+<pre><code>presto:alluxio> select * from s3_test_table;
+     id      |   ymd    | element | measure | mflag | qflag | sflag
+-------------+----------+---------+---------+-------+-------+-------
+ AE000041196 | 20200101 | TMIN    |     168 |       |       | S
+ AE000041196 | 20200101 | PRCP    |       0 | D     |       | S
+ AE000041196 | 20200101 | TAVG    |     211 | H     |       | S
+ AEM00041194 | 20200101 | PRCP    |       0 |       |       | S
+ AEM00041194 | 20200101 | TAVG    |     217 | H     |       | S
+ AEM00041217 | 20200101 | TAVG    |     205 | H     |       | S
+ AEM00041218 | 20200101 | TMIN    |     148 |       |       | S
+ AEM00041218 | 20200101 | TAVG    |     199 | H     |       | S
+ AFM00040948 | 20200101 | TAVG    |      -4 | H     |       | S
+ AFM00040990 | 20200101 | TMAX    |     174 |       |       | S
+(10 rows)
+
+Query 20201205_141951_00006_u3eqm, FINISHED, 1 node
+http://localhost:8080/ui/query.html?20201205_141951_00006_u3eqm
+Splits: 17 total, 17 done (100.00%)
+CPU Time: 0.1s total,    90 rows/s, 3.12KB/s, 55% active
+Per Node: 0.2 parallelism,    14 rows/s,   525B/s
+Parallelism: 0.2
+Peak Memory: 0B
+0:01 [10 rows, 351B] [14 rows/s, 525B/s]</code></pre>
+
