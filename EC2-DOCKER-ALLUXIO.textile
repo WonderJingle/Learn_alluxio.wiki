@@ -4,7 +4,7 @@ Mount a public AWS s3 bucket with Alluxio, and create a Hive table to be queried
 Reference:
 "Install Docker Engine on Ubuntu":https://docs.docker.com/engine/install/ubuntu/
 "GET STARTED WITH THE ALLUXIO – PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
-"GettingStarted":https://cwiki.apache.org/confluence/display/Hive/GettingStarted#GettingStarted-RunningHiveServer2andBeeline.1
+"Hive Guide":https://cwiki.apache.org/confluence/display/Hive/GettingStarted#GettingStarted-RunningHiveServer2andBeeline.1
 It's simple but make sure you run command with sudo or login as root.
 # Mount the S3 bucket above onto the Alluxio folder /mnt
 <pre><code>alluxio fs mount --option aws.accessKeyId=AKIA4B43EOPQZ4ZENBM3 --option aws.secretKey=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 /mnt/  s3://noaa-ghcn-pds/csv/</code></pre>
