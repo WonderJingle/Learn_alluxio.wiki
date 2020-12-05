@@ -89,7 +89,7 @@ Q2.2 How to make a copy of the “head” of 2020.csv into the Alluxio folder</c
 # Q2.1
 <pre><code>first you need to get accesskey, direct to https://console.aws.amazon.com/iam/home?region=us-east-2#/home
 Identity and Access Management (IAM)-Users-Administrator-securitycredentials-Accesskeys-Create and Copy</code></pre>
-<pre><code>$ alluxio fs mount --option aws.accessKeyId=AKIA4B43EOPQZ4ZENBM3 --option aws.secretKey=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 /mnt/  s3://noaa-ghcn-pds/csv/</code></pre>
+<pre><code>$ alluxio fs mount --option aws.accessKeyId=AKI******** --option aws.secretKey=YR********* /mnt/  s3://noaa-ghcn-pds/csv/</code></pre>
 # Q2.2
 <pre><code>$ alluxio fs head /mnt/2020.csv
 $ alluxio fs copyToLocal /mnt/2020.csv ~</code></pre>
