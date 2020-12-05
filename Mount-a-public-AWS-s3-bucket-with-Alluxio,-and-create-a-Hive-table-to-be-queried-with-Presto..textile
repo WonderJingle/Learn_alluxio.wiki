@@ -78,7 +78,7 @@ Database Name hive4
 Username hive4
 Password EVBQdH4RCZ
 hive.metastore.port 9083
-
+"EC2 CDH5 Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki/EC2-CDH5-Alluxio
 </code></pre>
 
 ***
@@ -99,3 +99,4 @@ $ alluxio fs copyToLocal /mnt/2020.csv ~</code></pre>
 ***
 <pre><code>Q3:What challenges did you have creating the table?
 compare my and doc need to declar file?</code></pre>
+"Integrating CDH Compute with Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki/Integrating-CDH-Compute-with-Alluxio
