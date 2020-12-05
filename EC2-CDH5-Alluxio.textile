@@ -1,5 +1,6 @@
 Presto Hive Connector only support CDH5, Alluxio Enterprise support CDH5, Alluxio support JDK8, so i decide to...
-!!!You should check Alluxio lib first, decide to choose the suitable version of CDH!!!but we will talk about I choose the wrong version...still
+!!!You should check Alluxio lib first, decide to choose the suitable version of CDH!!!
+<pre><code>alluxio-underfs-cdh-5.14-enterprise-2.5.0-SNAPSHOT.jar</code></pre>
 *** 
 Prerequisites
 "VPC with a single public subnet":https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario1.html
@@ -7,7 +8,7 @@ Prerequisites
 "Alluxio Software Requirements":https://docs.alluxio.io/ee/user/stable/en/deploy/Requirements.html
 "CDH 5 and Cloudera Manager 5 Requirements and Supported Versions":https://docs.cloudera.com/documentation/enterprise/release-notes/topics/rn_consolidated_pcm.html#c516_supported_os
 "Presto Hive Connector":https://prestodb.io/docs/current/connector/hive.html
-"Cloudera Installation Guide":https://docs.cloudera.com/documentation/enterprise/5-16-x/topics/installation.html
+"Cloudera Installation Guide":https://docs.cloudera.com/documentation/enterprise/5-14-x/topics/cm_ig_non_production.html#cmig_topic_6_5
 
 # VPC
 <pre><code>LearnAlluxio
@@ -15,8 +16,8 @@ ElasticIP:
 SecurityGroup(LearnAlluxioSG):vpc-0f6f919dc175e29ad*make sure choose the right VPC/Inbound[your ip and LearnAlluxio Group]/Outbound[all]</code></pre>
 # EC2-Instance
 <pre><code>RHEL-7.2_HVM-20161025-x86_64-1-Hourly2-GP2 - ami-0a33696f
-m4.xlarge*4 m4.2xlarge*1
-Number of instances:5
+m4.2xlarge*3
+Number of instances:3
 Network:LearnAlluxio
 Subnet:LearnAlluxio
 *Auto-assign Public IP:Enable
