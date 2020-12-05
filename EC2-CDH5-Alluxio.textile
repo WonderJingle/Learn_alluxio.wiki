@@ -137,7 +137,7 @@ Deploy an Alluxio Cluster with a Single Master
 # Basic Setup
 <pre><code>conf/alluxio-site.properties
 alluxio.master.hostname=ip-10-0-0-48.us-east-2.compute.internal
-alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-48.us-east-2.compute.internal:8020/user/alluxio/root/</code></pre>
+alluxio.master.mount.table.root.ufs=hdfs://ip-10-0-0-48.us-east-2.compute.internal:8020/alluxio/root/</code></pre>
 <pre><code>conf/masters
 ip-10-0-0-48.us-east-2.compute.internal</code></pre>
 <pre><code>conf/workers
@@ -149,6 +149,6 @@ export JAVA_HOME=/usr/java/jdk1.8.0_144</code></pre>
 <pre><code></code></pre>
 # Start an Alluxio Cluster
 ec2-user belongs to supergroup of hdfs, dfs.permissions.supergroup=supergroup
-<pre><code>sudo -u hdfs hdfs dfs -chown ec2-user /user/alluxio
-hdfs dfs -mkdir /user/alluxio/root</code></pre>
+<pre><code>sudo -u hdfs hdfs dfs -chown ec2-user /alluxio
+hdfs dfs -mkdir /alluxio/root</code></pre>
 <pre><code></code></pre>
