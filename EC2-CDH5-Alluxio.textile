@@ -119,13 +119,11 @@ Problem:version of Alluxio doesn't fit version of CDH5.16
 alluxio-enterprise-2.5.0-SNAPSHOT fit CDH5.14 (contain alluxio-underfs-cdh-5.14-enterprise-2.5.0-SNAPSHOT.jar)
 "Installing Apache Maven":https://maven.apache.org/install.html
 "Building Alluxio From Source":https://docs.alluxio.io/os/user/stable/en/contributor/Building-Alluxio-From-Source.html#hadoop-distribution-support
-# patha.build alluxio and copy lib to enterprise
+build alluxio and copy lib to enterprise
 <pre><code>git checkout v2.4.1
 mvn install -Phadoop-2 -Dhadoop.version=2.6.0-cdh5.16.2 -DskipTests
 cp alluxio/lib/* alluxio-enterprise-2.5.0-SNAPSHOT/lib</code></pre>
-# pathb.install CDH5.14 through CM5.16.2, it's ok CM can manage lower version of CDH
-<pre><code>CM home page-Host-Parcels-Configuration-add"https://archive.cloudera.com/cdh5/parcels/5.14/"-Download</code></pre>
-<pre><code>stop and delete all service, stop cloudera-scm-agent on all host, remove all host from cm, delete cluster, sudo rm -rf /dfs/,add new cluster</code></pre>
+
 
 ***
 Deploy an Alluxio Cluster with a Single Master
