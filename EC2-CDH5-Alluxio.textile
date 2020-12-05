@@ -15,20 +15,16 @@ Prerequisites
 ElasticIP:
 SecurityGroup(LearnAlluxioSG):vpc-0f6f919dc175e29ad*make sure choose the right VPC/Inbound[your ip and LearnAlluxio Group]/Outbound[all]</code></pre>
 # EC2-Instance
-<pre><code>RHEL-7.2_HVM-20161025-x86_64-1-Hourly2-GP2 - ami-0a33696f
-m4.2xlarge*3
-Number of instances:3
+<pre><code>Ubuntu 16.04 LTS - Xenial (HVM)
+m4.2xlarge*1
+Number of instances:1
 Network:LearnAlluxio
 Subnet:LearnAlluxio
 *Auto-assign Public IP:Enable
-Size:30GB*4+50GB
+Size:100GB
 </code></pre>
 <pre><code>
-master1 ip-10-0-0-48.us-east-2.compute.internal
-master2 ip-10-0-0-55.us-east-2.compute.internal
-worker1 ip-10-0-0-102.us-east-2.compute.internal
-worker2 ip-10-0-0-126.us-east-2.compute.internal
-worker3 ip-10-0-0-240.us-east-2.compute.internal</code></pre>
+ip-10-0-0-254.us-east-2.compute.internal </code></pre>
 # basic configuration, you need to do this on all node
 "SSH login without password":http://www.linuxproblem.org/art_9.html
 <pre><code>sudo vi /etc/selinux/config</code></pre>
