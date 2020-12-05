@@ -1,4 +1,4 @@
-an easy way to start with Alluxio
+Mount a public AWS s3 bucket with Alluxio, and create a Hive table to be queried with Presto.
 
 ***
 Reference:
