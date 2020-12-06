@@ -1,26 +1,24 @@
-We will talk about archieve our goal.
-AWS s3 bucket s3://noaa-ghcn-pds/csv/
+Mount a public AWS s3 bucket with Alluxio, and create a Hive table to be queried with Presto.AWS s3 bucket s3://noaa-ghcn-pds/csv/
+
+***
+
 <pre><code>Thinking about 3 questions below
 Q1:Describe the solution that you put together.
 Q2:What challenges did you have mounting the AWS data
 Q3:What challenges did you have creating the table?</code></pre>
-<pre><code>idear:
-AMI=SandBox(Alluxio+Presto)/AMI=EMR+Alluxio/ME=CDH5(HIVE)+Alluxio+Presto,
-isolate questions-AMI+Q2&Q3/ME(a good reference for configuration)+Q3/
-3 Q 3 Steps
-Add Q4:What challenges did you have Quering with Presto?
-Split Q into Q.q
-Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud</code></pre>
-<pre><code>decide to ___ achieve our goal
-patha.AMI=SandBox(Alluxio+Presto)
-pathb.CDH6(Hive use Alluxio for defaultFs) AND ALLUXIO AND Presto</code></pre>
-pathd.CDH5(Hive use HDFS for defaultFs) AND ALLUXIO AND Presto
-pathe.EMR+Alluxio(Presto)
+<pre><code>patha.AMI=SandBox(Alluxio+Presto)
+pathb.CDH6(Hive use Alluxio for defaultFs)+Alluxio+Presto</code></pre>
+pathd.CDH5(Hive use HDFS for defaultFs)+Alluxio+Presto
+pathe.EMR+Alluxio(with Presto)
+pathf.Apahce Hadoop+Hive+Alluxio+Presto</code></pre>
+3 Q 3 Steps, Split Q into Q.q, Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud
 
 ***
-References overview：
+
+References：
 "PRESTO SANDBOX USING DOCKER":https://www.alluxio.io/alluxio-presto-sandbox-docker/
 "ALLUXIO-PRESTO SANDBOX AMI":https://www.alluxio.io/products/aws/alluxio-presto-sandbox-aws/
+"AWS EMR AND ALLUXIO AMI":https://www.alluxio.io/products/aws/aws-emr-tutorial-ami/
 "Amazon Simple Storage Service 入门":https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/gsg/GetStartedWithS3.html
 "Running Alluxio with S3":https://docs.alluxio.io/ee/user/stable/en/ufs/S3.html
 "Running Presto with Alluxio":https://docs.alluxio.io/ee/user/stable/en/compute/Presto.html
@@ -35,9 +33,10 @@ References overview：
 "NOAA Global Historical Climatology Network Daily (GHCN-D)":https://registry.opendata.aws/noaa-ghcn/
 "Burst Compute to AWS EMR":https://docs.alluxio.io/ee/user/stable/en/hybrid-cloud/AWS-Tutorial.html
 "Proof-of-Concept Installation Guide":https://docs.cloudera.com/documentation/enterprise/5-16-x/topics/poc_installation.html#install_cm_cdh
+
 ***
 Q1:Describe the solution that you put together?
-<pre><code>QA1.1 How to put Alluxio and Hive together?Do i have to configure Hive to use Alluxio for its defaultFS?
+<pre><code>QA1.1 How to put Alluxio and Hive together?
 "Integrating CDH Compute with Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki/Integrating-CDH-Compute-with-Alluxio
 Q1.2 How to deploy Presto?
 "Deploying Presto":https://prestodb.io/docs/current/installation/deployment.html
@@ -69,7 +68,6 @@ $ alluxio fs mkdir /user/hive/warehouse
 $ alluxio fs chmod 775 /tmp
 $ alluxio fs chmod 775 /user/hive/warehouse
 $ alluxio fs chown hive:hive /user/hive/warehouse
-
 </code></pre>
 # Q1.3
 <pre><code>Type PostgreSQL
@@ -94,9 +92,8 @@ Identity and Access Management (IAM)-Users-Administrator-securitycredentials-Acc
 <pre><code>$ alluxio fs head /mnt/2020.csv
 $ alluxio fs copyToLocal /mnt/2020.csv ~</code></pre>
 
-
-
 ***
+
 <pre><code>Q3:What challenges did you have creating the table?
 compare my and doc need to declar file?</code></pre>
 "Integrating CDH Compute with Alluxio":https://github.com/WonderJingle/Learn_alluxio/wiki/Integrating-CDH-Compute-with-Alluxio
