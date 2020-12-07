@@ -1,0 +1,12 @@
+
+***
+Prerequisites
+# Reference
+"Hadoop Java Versions":https://cwiki.apache.org/confluence/display/HADOOP/Hadoop+Java+Versions
+"Hadoop: Setting up a Single Node Cluster":https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html
+"Alluxio Software Requirements":https://docs.alluxio.io/os/user/stable/en/deploy/Requirements.html
+"Building-Alluxio":https://docs.alluxio.io/os/user/stable/en/contributor/Building-Alluxio-From-Source.html#hadoop-distribution-support
+"HiveGettingStarted":https://cwiki.apache.org/confluence/display/Hive/GettingStarted
+" Deploying Presto":https://prestodb.io/docs/current/installation/deployment.html
+"Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
+# Steps
