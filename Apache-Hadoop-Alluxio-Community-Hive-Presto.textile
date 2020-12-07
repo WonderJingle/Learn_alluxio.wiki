@@ -9,7 +9,11 @@ Prerequisites
 "HiveGettingStarted":https://cwiki.apache.org/confluence/display/Hive/GettingStarted
 " Deploying Presto":https://prestodb.io/docs/current/installation/deployment.html
 "Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
-# Steps
+# "SSH login without password":http://www.linuxproblem.org/art_9.html
+<pre><code>ssh-keygen -t rsa
+cat .ssh/id_rsa.pub | ssh -i hkec2.pem ubuntu@ip-172-31-22-113 'cat >> .ssh/authorized_keys'
+chmod 0600 ~/.ssh/authorized_keys</code></pre>
+# download
 <pre><code>Ubuntu - 16.04
 ip-172-31-22-113.ap-east-1.compute.internal
 m5.xlarge $0.264perHour</code></pre>
@@ -17,11 +21,59 @@ m5.xlarge $0.264perHour</code></pre>
 wget https://mirrors.bfsu.edu.cn/apache/hadoop/common/hadoop-2.9.2/hadoop-2.9.2.tar.gz
 wget https://mirrors.bfsu.edu.cn/apache/hive/stable-2/apache-hive-2.3.7-bin.tar.gz
 wget https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.244.1/presto-server-0.244.1.tar.gz</code></pre>
-<pre><code>ubuntu@ip-172-31-22-113:~$ ll /opt/wanjuan
-total 8
-drwxr-xr-x 2 ubuntu ubuntu 4096 Dec  7 07:06 ./</code></pre>
-<pre><code>jdk-8u144-linux-x64.tar.gz
+<pre><code>ubuntu@ip-172-31-22-113:~$ ubuntu@ip-172-31-22-113:/opt/wanjuan$ ls -al
+total 28
+drwxr-xr-x  7 ubuntu ubuntu 4096 Dec  7 07:54 .
+drwxr-xr-x  3 root   root   4096 Dec  7 07:06 ..
+drwxrwxr-x 26 ubuntu ubuntu 4096 Dec  7 07:45 alluxio
+drwxrwxr-x 10 ubuntu ubuntu 4096 Dec  7 07:53 apache-hive-2.3.7-bin
+drwxrwxr-x  6 ubuntu ubuntu 4096 Dec  7 07:50 apache-maven-3.6.3
+drwxr-xr-x  9 ubuntu ubuntu 4096 Nov 13  2018 hadoop-2.9.2
+drwxrwxr-x  5 ubuntu ubuntu 4096 Dec  7 07:53 presto-server-0.244.1</code></pre>
+<pre><code>sudo vi /etc/profile
+set server environment
+JAVA_HOME=/usr/java/jdk1.8.0_144
+JRE_HOME=/usr/java/jdk1.8.0_144/jre
+MAVEN_HOME=/opt/wanjuan/apache-maven-3.6.3
+HADOOP_HOME=/opt/wanjuan/hadoop-2.9.2
+ALLUXIO_HOME=/opt/wanjuan/alluxio
+HIVE_HOME=/opt/wanjuan/apache-hive-2.3.7-bin
+PRESTO_HOME=presto-server-0.244.1
+CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib
+PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin:$MAVEN_HOME/bin:$HADOOP_HOME/bin:$ALLUXIO_HOME/bin:$HIVE_HOME/bin:$PRESTO_HOME/bin
+export JAVA_HOME JRE_HOME CLASSPATH PATH
 </code></pre>
-
+# configure apache hadoop
+<pre><code>core-site
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://localhost:9000</value>
+    </property></code></pre>
+<pre><code>hdfs-site.xml
+    <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+    </property></code></pre>
+<pre><code>hadoop-env.sh
+export JAVA_HOME=/usr/java/jdk1.8.0_144
+<pre><code>mapred-site.xml
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property></code></pre>
+<pre><code>yarn-site.xml    
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property></code></pre>
+</code></pre>
+<pre><code>ubuntu@ip-172-31-22-113:/opt/wanjuan/hadoop-2.9.2$ ./sbin/start-dfs.sh
+ubuntu@ip-172-31-22-113:/opt/wanjuan/hadoop-2.9.2$ ./sbin/start-yarn.sh
+NameNode - http://localhost:50070/
+ResourceManager - http://localhost:8088/</code></pre>
+# building alluxio
+<pre><code>ubuntu@ip-172-31-22-113:/opt/wanjuan/alluxio$ git checkout v2.4.1</code></pre>
+<pre><code>mvn install -Phadoop-2 -Dhadoop.version=2.9.2 -DskipTests
+</code></pre>
 
 
