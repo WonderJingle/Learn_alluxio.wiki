@@ -75,5 +75,10 @@ ResourceManager - http://localhost:8088/</code></pre>
 <pre><code>ubuntu@ip-172-31-22-113:/opt/wanjuan/alluxio$ git checkout v2.4.1</code></pre>
 <pre><code>mvn install -Phadoop-2 -Dhadoop.version=2.9.2 -DskipTests
 </code></pre>
-
+<pre><code>alluxio-site.properties
+# Common properties
+alluxio.master.hostname=localhost
+alluxio.master.mount.table.root.ufs=hdfs://localhost:9000</code></pre>
+<pre><code>alluxio-env.sh
+export JAVA_HOME=/usr/java/jdk1.8.0_144</code></pre>
 
