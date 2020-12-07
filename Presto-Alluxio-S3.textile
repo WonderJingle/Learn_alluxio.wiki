@@ -7,10 +7,11 @@ Q1:Describe the solution that you put together.
 Q2:What challenges did you have mounting the AWS data
 Q3:What challenges did you have creating the table?</code></pre>
 patha.AMI=SandBox(Alluxio+Presto)
-pathb.CDH6(Hive use Alluxio for defaultFs)+Alluxio+Presto</code></pre>
-pathd.CDH5(Hive use HDFS for defaultFs)+Alluxio+Presto
+pathb.CDH6[Hive use Alluxio for defaultFs]+Alluxio+Presto</code></pre>
+pathd.CDH5[Hive use HDFS for defaultFs]Alluxio+Presto
 pathe.EMR+Alluxio(with Presto)
 pathf.Apahce Hadoop+Hive+Alluxio+Presto
+pathg.Hive[Hive use Alluxio for defaultFs]+Alluxio+Presto
 3 Q 3 Steps, Split Q into Q.q, Search&Collect&Aggregate information-Crash learning(modelthinking) on concept of backgroud
 
 ***
