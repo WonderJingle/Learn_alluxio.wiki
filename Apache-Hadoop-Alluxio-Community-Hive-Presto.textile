@@ -14,10 +14,12 @@ Prerequisites
 ip-172-31-22-113.ap-east-1.compute.internal
 m5.xlarge $0.264perHour</code></pre>
 <pre><code>wget https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
-wget https://mirrors.tuna.tsinghua.edu.cn/apache/hadoop/common/hadoop-2.9.2/hadoop-2.9.2.tar.gz
+wget https://mirrors.bfsu.edu.cn/apache/hadoop/common/hadoop-2.9.2/hadoop-2.9.2.tar.gz
 wget https://mirrors.bfsu.edu.cn/apache/hive/stable-2/apache-hive-2.3.7-bin.tar.gz
 wget https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.244.1/presto-server-0.244.1.tar.gz</code></pre>
-
+<pre><code>ubuntu@ip-172-31-22-113:~$ ll /opt/wanjuan
+total 8
+drwxr-xr-x 2 ubuntu ubuntu 4096 Dec  7 07:06 ./</code></pre>
 <pre><code>jdk-8u144-linux-x64.tar.gz
 </code></pre>
 
