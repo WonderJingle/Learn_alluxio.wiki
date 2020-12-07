@@ -11,5 +11,6 @@ Prerequisites
 "Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
 # Steps
 <pre><code>Ubuntu - 16.04
-ip-172-31-22-113.ap-east-1.compute.internal</code></pre>
+ip-172-31-22-113.ap-east-1.compute.internal
+m5.xlarge	4	16	16 GiB	EBS Only	$0.264 per Hour</code></pre>
 
