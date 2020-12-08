@@ -6,6 +6,7 @@ Prerequisites
 "Hadoop: Setting up a Single Node Cluster":https://hadoop.apache.org/docs/r2.9.2/hadoop-project-dist/hadoop-common/SingleCluster.html
 "Alluxio Software Requirements":https://docs.alluxio.io/os/user/stable/en/deploy/Requirements.html
 "Building-Alluxio":https://docs.alluxio.io/os/user/stable/en/contributor/Building-Alluxio-From-Source.html#hadoop-distribution-support
+"Deploy Alluxio Locally":https://docs.alluxio.io/os/user/stable/en/deploy/Running-Alluxio-Locally.html
 "HiveGettingStarted":https://cwiki.apache.org/confluence/display/Hive/GettingStarted
 " Deploying Presto":https://prestodb.io/docs/current/installation/deployment.html
 "Presto|Hive Connector":https://prestodb.io/docs/current/connector/hive.html
@@ -48,6 +49,10 @@ export JAVA_HOME JRE_HOME HADOOP_HOME ALLUXIO_HOME HIVE_HOME PRESTO_HOME CLASSPA
     <property>
         <name>fs.defaultFS</name>
         <value>hdfs://localhost:9000</value>
+    </property>
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>/home/ubuntu/hadoop-${user.name}</value>
     </property></code></pre>
 <pre><code>hdfs-site.xml
     <property>
@@ -81,4 +86,28 @@ alluxio.master.mount.table.root.ufs=hdfs://localhost:9000/alluxio/root</code></p
 <pre><code>alluxio-env.sh
 export JAVA_HOME=/usr/java/jdk1.8.0_144</code></pre>
 <pre><code>./bin/alluxio-start.sh local SudoMount</code></pre>
-
+# hive
+<pre><code>schematool -dbType derby -initSchema</code></pre>
+# presto
+<pre><code>node.properties
+node.environment=production
+node.id=ffffffff-ffff-ffff-ffff-ffffffffffff
+node.data-dir=/opt/wanjuan/presto-server-0.244.1/data</code></pre>
+<pre><code>jvm.config
+-server
+-Xmx16G
+-XX:+UseG1GC
+-XX:G1HeapRegionSize=32M
+-XX:+UseGCOverheadLimit
+-XX:+ExplicitGCInvokesConcurrent
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:+ExitOnOutOfMemoryError</code></pre>
+<pre><code>config.properties
+coordinator=true
+node-scheduler.include-coordinator=true
+http-server.http.port=8081
+query.max-memory=5GB
+query.max-memory-per-node=1GB
+query.max-total-memory-per-node=2GB
+discovery-server.enabled=true
+discovery.uri=http://localhost:8081</code></pre>
