@@ -114,6 +114,7 @@ discovery.uri=http://localhost:8081</code></pre>
 
 ***
 "Running Apache Hive with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Hive.html
-
+# "Running Hadoop MapReduce on Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Hadoop-MapReduce.html
+<pre><code>cp /opt/wanjuan/alluxio/client/alluxio-2.4.1-client.jar /opt/wanjuan/hadoop-2.9.2/share/hadoop/common/lib/</code></pre>
 ***
 "Running Presto with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Presto.html
