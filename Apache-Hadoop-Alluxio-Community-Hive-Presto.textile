@@ -82,12 +82,13 @@ ResourceManager - http://localhost:8088/</code></pre>
 </code></pre>
 <pre><code>alluxio-site.properties
 alluxio.master.hostname=localhost
-alluxio.master.mount.table.root.ufs=hdfs://localhost:9000/alluxio/root</code></pre>
+alluxio.master.mount.table.root.ufs=hdfs://localhost:9000</code></pre>
 <pre><code>alluxio-env.sh
 export JAVA_HOME=/usr/java/jdk1.8.0_144</code></pre>
 <pre><code>./bin/alluxio-start.sh local SudoMount</code></pre>
 # install hive
 <pre><code>schematool -dbType derby -initSchema</code></pre>
+<pre><code>beeline -u jdbc:hive2://</code></pre>
 # install presto
 <pre><code>node.properties
 node.environment=production
@@ -116,5 +117,8 @@ discovery.uri=http://localhost:8081</code></pre>
 "Running Apache Hive with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Hive.html
 # "Running Hadoop MapReduce on Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Hadoop-MapReduce.html
 <pre><code>cp /opt/wanjuan/alluxio/client/alluxio-2.4.1-client.jar /opt/wanjuan/hadoop-2.9.2/share/hadoop/common/lib/</code></pre>
+# Basic Setup
+<pre><code> cp /opt/wanjuan/alluxio/client/alluxio-2.4.1-client.jar /opt/wanjuan/apache-hive-3.1.2-bin/lib/</code></pre>
+
 ***
 "Running Presto with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Presto.html
