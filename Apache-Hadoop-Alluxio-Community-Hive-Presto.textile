@@ -20,14 +20,14 @@ ip-172-31-22-113.ap-east-1.compute.internal
 m5.xlarge $0.264perHour</code></pre>
 <pre><code>wget https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
 wget https://mirrors.bfsu.edu.cn/apache/hadoop/common/hadoop-2.9.2/hadoop-2.9.2.tar.gz
-wget https://mirrors.bfsu.edu.cn/apache/hive/stable-2/apache-hive-2.3.7-bin.tar.gz
+wget https://mirrors.bfsu.edu.cn/apache/hive/hive-3.1.2/apache-hive-3.1.2-src.tar.gz
 wget https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.244.1/presto-server-0.244.1.tar.gz</code></pre>
 <pre><code>ubuntu@ip-172-31-22-113:~$ ubuntu@ip-172-31-22-113:/opt/wanjuan$ ls -al
 total 28
 drwxr-xr-x  7 ubuntu ubuntu 4096 Dec  7 07:54 .
 drwxr-xr-x  3 root   root   4096 Dec  7 07:06 ..
 drwxrwxr-x 26 ubuntu ubuntu 4096 Dec  7 07:45 alluxio
-drwxrwxr-x 10 ubuntu ubuntu 4096 Dec  7 07:53 apache-hive-2.3.7-bin
+drwxrwxr-x 10 ubuntu ubuntu 4096 Dec  7 07:53 apache-hive-3.1.2-bin
 drwxrwxr-x  6 ubuntu ubuntu 4096 Dec  7 07:50 apache-maven-3.6.3
 drwxr-xr-x  9 ubuntu ubuntu 4096 Nov 13  2018 hadoop-2.9.2
 drwxrwxr-x  5 ubuntu ubuntu 4096 Dec  7 07:53 presto-server-0.244.1</code></pre>
