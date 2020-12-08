@@ -86,9 +86,9 @@ alluxio.master.mount.table.root.ufs=hdfs://localhost:9000/alluxio/root</code></p
 <pre><code>alluxio-env.sh
 export JAVA_HOME=/usr/java/jdk1.8.0_144</code></pre>
 <pre><code>./bin/alluxio-start.sh local SudoMount</code></pre>
-# hive
+# install hive
 <pre><code>schematool -dbType derby -initSchema</code></pre>
-# presto
+# install presto
 <pre><code>node.properties
 node.environment=production
 node.id=ffffffff-ffff-ffff-ffff-ffffffffffff
@@ -111,3 +111,9 @@ query.max-memory-per-node=1GB
 query.max-total-memory-per-node=2GB
 discovery-server.enabled=true
 discovery.uri=http://localhost:8081</code></pre>
+
+***
+Running Apache Hive with Alluxio
+
+***
+Running Presto with Alluxio
