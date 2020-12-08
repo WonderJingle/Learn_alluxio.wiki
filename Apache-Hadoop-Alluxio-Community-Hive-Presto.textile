@@ -21,16 +21,18 @@ m5.xlarge $0.264perHour</code></pre>
 <pre><code>wget https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
 wget https://mirrors.bfsu.edu.cn/apache/hadoop/common/hadoop-2.9.2/hadoop-2.9.2.tar.gz
 wget https://mirrors.bfsu.edu.cn/apache/hive/hive-3.1.2/apache-hive-3.1.2-src.tar.gz
+wget https://mirrors.bfsu.edu.cn/apache/db/derby/db-derby-10.15.2.0/db-derby-10.15.2.0-bin.tar.gz
 wget https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.244.1/presto-server-0.244.1.tar.gz</code></pre>
-<pre><code>ubuntu@ip-172-31-22-113:~$ ubuntu@ip-172-31-22-113:/opt/wanjuan$ ls -al
-total 28
-drwxr-xr-x  7 ubuntu ubuntu 4096 Dec  7 07:54 .
+<pre><code>ubuntu@ip-172-31-22-113:/opt/wanjuan$ ls -al
+total 32
+drwxr-xr-x  8 ubuntu ubuntu 4096 Dec  8 08:53 .
 drwxr-xr-x  3 root   root   4096 Dec  7 07:06 ..
-drwxrwxr-x 26 ubuntu ubuntu 4096 Dec  7 07:45 alluxio
-drwxrwxr-x 10 ubuntu ubuntu 4096 Dec  7 07:53 apache-hive-3.1.2-bin
+drwxrwxr-x 31 ubuntu ubuntu 4096 Dec  7 14:11 alluxio
+drwxrwxr-x 10 ubuntu ubuntu 4096 Dec  8 07:55 apache-hive-3.1.2-bin
 drwxrwxr-x  6 ubuntu ubuntu 4096 Dec  7 07:50 apache-maven-3.6.3
-drwxr-xr-x  9 ubuntu ubuntu 4096 Nov 13  2018 hadoop-2.9.2
-drwxrwxr-x  5 ubuntu ubuntu 4096 Dec  7 07:53 presto-server-0.244.1</code></pre>
+drwxrwxr-x  9 ubuntu ubuntu 4096 Dec  8 08:52 db-derby-10.15.2.0-bin
+drwxr-xr-x 11 ubuntu ubuntu 4096 Dec  8 01:43 hadoop-2.9.2
+drwxrwxr-x  7 ubuntu ubuntu 4096 Dec  8 02:31 presto-server-0.244.1</code></pre>
 <pre><code>sudo vi /etc/profile
 set server environment
 JAVA_HOME=/usr/java/jdk1.8.0_144
@@ -39,10 +41,12 @@ MAVEN_HOME=/opt/wanjuan/apache-maven-3.6.3
 HADOOP_HOME=/opt/wanjuan/hadoop-2.9.2
 ALLUXIO_HOME=/opt/wanjuan/alluxio
 HIVE_HOME=/opt/wanjuan/apache-hive-3.1.2-bin
+DERBY_INSTALL=/opt/wanjuan/db-derby-10.15.2.0-bin
+DERBY_HOME=/opt/wanjuan/db-derby-10.15.2.0-bin
 PRESTO_HOME=presto-server-0.244.1
 CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar:$JRE_HOME/lib
 PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin:$MAVEN_HOME/bin:$HADOOP_HOME/bin:$ALLUXIO_HOME/bin:$HIVE_HOME/bin:$PRESTO_HOME/bin
-export JAVA_HOME JRE_HOME HADOOP_HOME ALLUXIO_HOME HIVE_HOME PRESTO_HOME CLASSPATH PATH
+export JAVA_HOME JRE_HOME HADOOP_HOME ALLUXIO_HOME HIVE_HOME DERBY_INSTALL DERBY_HOME PRESTO_HOME CLASSPATH PATH
 </code></pre>
 # configure apache hadoop
 <pre><code>core-site
@@ -121,3 +125,5 @@ discovery.uri=http://localhost:8081</code></pre>
 
 ***
 "Running Presto with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Presto.html
+# "HiveDerbyServerMode":https://cwiki.apache.org/confluence/display/Hive/HiveDerbyServerMode
+
