@@ -113,7 +113,7 @@ discovery-server.enabled=true
 discovery.uri=http://localhost:8081</code></pre>
 
 ***
-Running Apache Hive with Alluxio
+"Running Apache Hive with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Hive.html
 
 ***
-Running Presto with Alluxio
+"Running Presto with Alluxio":https://docs.alluxio.io/os/user/stable/en/compute/Presto.html
