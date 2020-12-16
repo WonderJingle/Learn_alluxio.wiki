@@ -1,0 +1,11 @@
+"Amazon EC2":https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
+"Amazon EC2 On-Demand Pricing":https://aws.amazon.com/cn/ec2/pricing/on-demand/#aws-element-6415e3ac-74aa-4147-b11a-4213e02b90612
+
+***
+<pre><code>Asia Pacific (Mumbai)ap-south-1
+Red Hat Enterprise Linux 7.7_HVM
+t3.2xlarge	8	Variable	32 GiB	EBS Only	$0.4884 per Hour
+50GB
+in_bound rules contain itself
+ip-172-31-24-209.ap-south-1.compute.internal
+</code></pre>
