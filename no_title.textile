@@ -6,6 +6,6 @@
 Red Hat Enterprise Linux 7.7_HVM
 t3.2xlarge	8	Variable	32 GiB	EBS Only	$0.4884 per Hour
 50GB
-in_bound rules contain itself
+inbound rules contain itself
 ip-172-31-24-209.ap-south-1.compute.internal
 </code></pre>
