@@ -1,19 +1,45 @@
+This document discuss how to build alluxio. (rent ec2 instances on aws, login and operate as "ec2-user")
 
 ***
 Prerequisites
+# Questions
+Q1:How to manage and assign users, groups and permissions safely for alluxio and other services？
+Q2:How to configure environment variables safely？ 
 # Reference
 "Alluxio Software Requirements":https://docs.alluxio.io/os/user/stable/en/deploy/Requirements.html
 "Amazon EC2":https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
 "Amazon EC2 On-Demand Pricing":https://aws.amazon.com/cn/ec2/pricing/on-demand/#aws-element-6415e3ac-74aa-4147-b11a-4213e02b90612
 "Building Alluxio From Source":https://docs.alluxio.io/os/user/stable/en/contributor/Building-Alluxio-From-Source.html#hadoop-distribution-support
 "Hadoop Java Versions":https://cwiki.apache.org/confluence/display/HADOOP/Hadoop+Java+Versions
+"jdk-8u271-linux-x64.tar.gz":https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html
+"大数据软件安装和基础编程实践指南（2020年6月版）":http://dblab.xmu.edu.cn/blog/2630-2/
+"Linux 帳號管理與 ACL 權限設定":http://linux.vbird.org/linux_basic/0410accountmanager.php#sudo
 
-# setting
+# environment
 <pre><code>Asia Pacific (Mumbai)ap-south-1
 Red Hat Enterprise Linux 7.7_HVM
-t3.2xlarge	8	Variable	32 GiB	EBS Only	$0.4884 per Hour
-50GB
+t3.2xlarge_8_32GiB_EBSOnly_$0.4884perHour
+50GB 
 inbound rules contain itself
 ip-172-31-24-209.ap-south-1.compute.internal
 </code></pre>
-<pre><code></code></pre>
+
+<pre><code>sudo yum install -y vim wget</code></pre>
+
+<pre><code>scp -i "ap_south_1.pem" ap_south_1.pem ec2-user@ec2-15-206-190-104.ap-south-1.compute.amazonaws.com:~ //copy key-pair from local to ec2
+ssh-keygen -t rsa //press Enter use default
+cat .ssh/id_rsa.pub | ssh -i ap_south_1.pem ec2-user@ip-172-31-24-209 'cat >> .ssh/authorized_keys'
+chmod 0600 ~/.ssh/authorized_keys
+ssh ip-172-31-24-209 //check if you can login without key and password</code></pre>
+
+<pre><code>scp -i "ap_south_1.pem" jdk-8u271-linux-x64.tar.gz ec2-user@ec2-15-206-190-104.ap-south-1.compute.amazonaws.com:~
+wget https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
+</code></pre>
+
+<pre><code>vim ~/.bashrc //add those to head of .bashrc
+export JAVA_HOME=/home/ec2-user/jdk1.8.0_271 
+export JRE_HOME=${JAVA_HOME}/jre
+export MAVEN_HOME=/home/ec2-user/apache-maven-3.6.3
+export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
+export PATH=${JAVA_HOME}/bin:${MAVEN_HOME}/bin:$PATH
+source ~/.bashrc </code></pre>
